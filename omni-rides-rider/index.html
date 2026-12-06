@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Omni Rides | Book a Ride — Rideshare & Airport Rides · Smoker-Friendly, 420-Friendly & Pet-Friendly Rides · Pay for a Ride with Bitcoin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#070a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Omni Rides">
+<meta name="description" content="Omni Rides is the rider app for the Omni Rides marketplace: request a ride, choose a smoker-friendly or 420-friendly car when you need one, see your fare before you book, save with first-ride and promo offers, and pay your driver in Bitcoin. Omni Rides owns no cars — independent drivers bring the cars and set their availability. Book airport rides, standard cars, SUVs and premium cars, limousine styles and private jet charters — nationwide across the USA, coast to coast, and downloadable anywhere in the world: use it when you are here, and fly private to the USA through the luxury lane." />
+<style>
+:root{
+  --bg:#070a14; --bg2:#0b1020; --panel:rgba(18,24,44,.82); --panel2:rgba(24,32,58,.9);
+  --line:rgba(120,160,255,.18); --txt:#eef2ff; --mut:#9aa7c7; --mut2:#6d7a9c;
+  --gold:#f5c542; --gold2:#ffd970; --cyan:#39d5ff; --violet:#8a7bff; --grn:#3ddc97; --red:#ff6b7a;
+  --r:18px; --sat:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1100px 600px at 85% -10%,rgba(57,213,255,.14),transparent 60%),
+    radial-gradient(900px 700px at -10% 110%,rgba(138,123,255,.13),transparent 60%),
+    radial-gradient(700px 400px at 50% 120%,rgba(245,197,66,.07),transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--txt);min-height:100vh;padding-top:var(--sat);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+select,input{font:inherit;color:var(--txt)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(7,10,20,.78);border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:1240px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(245,197,66,.22),rgba(57,213,255,.16));
+  border:1px solid rgba(245,197,66,.45);box-shadow:0 0 22px rgba(245,197,66,.18) inset,0 4px 18px rgba(0,0,0,.4);
+}
+.brand h1{font-size:26px;letter-spacing:.24em;font-weight:800;line-height:1;
+  background:linear-gradient(90deg,#fff,var(--gold2) 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--mut);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.roles{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px}
+.roles button{padding:9px 18px;border-radius:999px;color:var(--mut);font-weight:600;font-size:14px;min-height:40px;transition:.2s}
+.roles button.on{background:linear-gradient(120deg,rgba(245,197,66,.9),rgba(245,197,66,.65));color:#191104;box-shadow:0 4px 16px rgba(245,197,66,.35)}
+.roles button:not(.on):hover{color:var(--txt)}
+
+/* ---------- layout ---------- */
+main{max-width:1240px;margin:0 auto;padding:20px 18px 30px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+.card h3{font-size:14px;color:var(--txt);margin:14px 0 8px}
+.mut{color:var(--mut)} .small{font-size:12.5px} .tiny{font-size:11.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+.mt{margin-top:12px}.mt2{margin-top:18px}
+.hidden{display:none!important}
+
+/* ---------- map ---------- */
+.mapwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a0f22}
+.mapwrap svg{display:block;width:100%;height:auto}
+#livemap{height:470px;background:#0a0f22}
+#livemap.hidden{display:none}
+.lm-pin{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.lm-pin .dotp{width:15px;height:15px;border-radius:50%;background:#8fa0c4;border:2.5px solid #060a16;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.lm-pin .lbl{margin-top:3px;font:600 11px "Segoe UI",system-ui,sans-serif;color:#0b1020;background:rgba(238,242,255,.93);padding:1px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.lm-car{width:34px;height:34px;border-radius:50%;background:#39d5ff;border:2.5px solid #06222e;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(57,213,255,.25),0 4px 14px rgba(0,0,0,.5)}
+.lm-car-in{display:grid;place-items:center;will-change:transform}
+.lm-me{width:18px;height:18px;border-radius:50%;background:#8a7bff;border:3px solid #fff;box-shadow:0 0 0 5px rgba(138,123,255,.3)}
+.maplibregl-ctrl-attrib{background:rgba(255,255,255,.78);font-size:10px;padding:1px 6px}
+.addrrow{display:flex;gap:8px;margin-top:10px}
+.addrrow input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;color:var(--txt)}
+.maphud{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(7,10,20,.8);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--mut)}
+.chip b{color:var(--txt)}
+.maplegend{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+.pinlbl{font:600 11px "Segoe UI",system-ui,sans-serif;fill:#dbe6ff;paint-order:stroke;stroke:rgba(5,8,18,.85);stroke-width:3px}
+@keyframes pulse{0%{r:10;opacity:.7}100%{r:26;opacity:0}}
+.pulse{animation:pulse 1.8s ease-out infinite}
+@keyframes dashmove{to{stroke-dashoffset:-28}}
+.route{stroke-dasharray:7 7;animation:dashmove 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.pulse,.route{animation:none}}
+/* ---------- hero / polish ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,rgba(245,197,66,.14),rgba(57,213,255,.10) 55%,rgba(138,123,255,.12)),var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;margin-bottom:18px}
+.hero>*{animation:riseIn .7s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.07s}.hero>*:nth-child(3){animation-delay:.14s}.hero>*:nth-child(4){animation-delay:.21s}.hero>*:nth-child(5){animation-delay:.28s}
+.hero h2{font-size:clamp(24px,4.6vw,38px);line-height:1.12;letter-spacing:0;text-transform:none;color:var(--txt);margin:0 0 10px}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:760px;font-size:15.5px}
+.herocta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.herofeats{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.herofeats .chip{background:rgba(7,10,20,.55)}
+.herofeats .chip.hot{border-color:rgba(245,197,66,.55);color:var(--gold2)}
+.card{transition:border-color .25s ease}
+@media (prefers-reduced-motion:reduce){.hero>*{animation:none}.card{transition:none}}
+
+/* ---------- forms ---------- */
+label.fl{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+.sel,.inp{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-height:48px;appearance:none}
+.sel{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.classes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.cls{border:1px solid var(--line);border-radius:13px;padding:11px 10px;text-align:left;background:rgba(255,255,255,.03);transition:.15s;min-height:64px}
+.cls b{display:block;font-size:14px}.cls span{font-size:11.5px;color:var(--mut)}
+.cls.on{border-color:rgba(245,197,66,.7);background:rgba(245,197,66,.09);box-shadow:0 0 0 1px rgba(245,197,66,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;padding:13px 20px;font-weight:700;min-height:50px;transition:.15s;border:1px solid transparent}
+.btn.gold{background:linear-gradient(120deg,var(--gold),#e0aa22);color:#1a1204;box-shadow:0 8px 22px rgba(245,197,66,.3)}
+.btn.gold:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.04)}
+.btn.cyan{background:linear-gradient(120deg,#25b6e6,#1593c4);color:#04141d;box-shadow:0 8px 22px rgba(57,213,255,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.block{width:100%}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:13.5px;border-radius:10px}
+
+/* ---------- fare / status ---------- */
+.fare{border:1px solid rgba(245,197,66,.35);background:linear-gradient(160deg,rgba(245,197,66,.08),rgba(57,213,255,.05));border-radius:14px;padding:14px}
+.fare .big{font-size:27px;font-weight:800;letter-spacing:.01em}
+.fare .big small{font-size:13px;color:var(--mut);font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px;border-bottom:1px dashed rgba(255,255,255,.07)}
+.kv:last-child{border-bottom:0}.kv span:first-child{color:var(--mut)}
+.steps{display:flex;gap:0;margin:16px 0 4px}
+.step{flex:1;text-align:center;position:relative;font-size:11px;color:var(--mut2);padding-top:20px}
+.step::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#2a3352;border:2px solid #3a4670}
+.step::after{content:"";position:absolute;top:10px;left:calc(-50% + 8px);width:calc(100% - 16px);height:2px;background:#2a3352}
+.step:first-child::after{display:none}
+.step.done{color:var(--mut)}.step.done::before{background:var(--grn);border-color:var(--grn)}
+.step.done::after{background:var(--grn)}
+.step.now{color:var(--gold2);font-weight:700}.step.now::before{background:var(--gold);border-color:var(--gold2);box-shadow:0 0 12px rgba(245,197,66,.7)}
+.drvcard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}
+.avatar{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-weight:800;font-size:17px;color:#0b0f1e;
+  background:linear-gradient(140deg,var(--cyan),var(--violet))}
+.stars{color:var(--gold);letter-spacing:2px;font-size:12px}
+.payopts{display:grid;gap:8px}
+.payopt{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:12px;background:rgba(255,255,255,.03);text-align:left;width:100%;min-height:58px}
+.payopt.on{border-color:rgba(57,213,255,.7);background:rgba(57,213,255,.07);box-shadow:0 0 0 1px rgba(57,213,255,.35)}
+.payopt .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.payopt b{display:block;font-size:14.5px}.payopt span{font-size:12px;color:var(--mut)}
+.notice{border:1px solid rgba(57,213,255,.35);background:rgba(57,213,255,.06);border-radius:12px;padding:11px 13px;font-size:13px;color:#cfeaff}
+.okbox{border:1px solid rgba(61,220,151,.4);background:rgba(61,220,151,.07);border-radius:12px;padding:12px 14px}
+
+/* ---------- driver / admin ---------- */
+.switch{position:relative;width:56px;height:30px;border-radius:999px;background:#2a3352;border:1px solid var(--line);flex:0 0 auto;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8fa0c4;transition:.2s}
+.switch.on{background:rgba(61,220,151,.35);border-color:rgba(61,220,151,.6)}
+.switch.on::after{left:29px;background:var(--grn)}
+.req{border:1px solid var(--line);border-radius:14px;padding:13px;background:rgba(255,255,255,.03);margin-top:10px}
+.req.new{border-color:rgba(245,197,66,.55);box-shadow:0 0 0 1px rgba(245,197,66,.25)}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:13px;background:rgba(255,255,255,.03)}
+.stat .n{font-size:21px;font-weight:800}.stat .l{font-size:11px;color:var(--mut);letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{ text-align:left;color:var(--mut);font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.tag.g{background:rgba(61,220,151,.15);color:var(--grn)} .tag.y{background:rgba(245,197,66,.15);color:var(--gold2)}
+.tag.r{background:rgba(255,107,122,.14);color:var(--red)} .tag.b{background:rgba(57,213,255,.13);color:var(--cyan)}
+.tag.n{background:rgba(255,255,255,.08);color:var(--mut)}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+input[type=range]{width:100%;accent-color:var(--gold)}
+
+/* ---------- footer ---------- */
+footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
+.fam{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.fam a,.fam span{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;color:var(--mut);text-decoration:none;background:rgba(255,255,255,.03)}
+.fam a:hover{color:var(--gold2);border-color:rgba(245,197,66,.5)}
+.credit{color:var(--gold2);font-weight:600}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  .brand h1{font-size:21px}
+  .roles{margin-left:0;width:100%}
+  .roles button{flex:1}
+  .classes{grid-template-columns:1fr 1fr 1fr}
+}
+/* ---------- sidebar / auth / chat ---------- */
+.sidebar .snav{display:flex;width:100%;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:11px;color:var(--txt);font-size:14.5px;text-align:left}
+.sidebar .snav:hover{background:rgba(255,255,255,.05)}
+.sidebar .snav small{color:var(--mut2);font-size:11px}
+.sidebar .snav.on{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.4)}
+.backtop{position:fixed;right:18px;bottom:18px;z-index:50;width:48px;height:48px;border-radius:50%;background:linear-gradient(120deg,var(--gold),#e0aa22);color:#1a1204;font-size:20px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.45);display:grid;place-items:center}
+.footlink{color:var(--gold2);font-weight:600;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.connlist{display:grid;gap:10px;margin-top:6px}
+.connlist a{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:13px 14px;color:var(--txt);text-decoration:none;background:rgba(255,255,255,.03)}
+.connlist a:hover{border-color:rgba(245,197,66,.5)}
+.connlist a small{color:var(--mut);font-size:12px;text-align:right}
+.burger{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;background:rgba(255,255,255,.04);flex:0 0 auto}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:288px;max-width:86vw;z-index:60;background:#0b1122;border-right:1px solid var(--line);
+  transform:translateX(-105%);transition:transform .28s ease;padding:20px 16px;overflow-y:auto}
+.sidebar.open{transform:none;box-shadow:30px 0 60px rgba(0,0,0,.5)}
+.sidebar h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:16px 0 8px}
+.sidebar a{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:11px;color:var(--txt);text-decoration:none;font-size:14.5px}
+.sidebar a:hover{background:rgba(255,255,255,.05)}
+.sidebar a small{color:var(--mut2);font-size:11px}
+.sidebar .here{background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.4)}
+.scrim{position:fixed;inset:0;background:rgba(3,5,10,.6);z-index:55;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.authbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.authbar .who{flex:1;min-width:180px}
+.inp{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-height:48px;margin-top:8px}
+.chatlog{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding:4px 2px}
+.msg{max-width:82%;padding:9px 13px;border-radius:15px;font-size:14px;line-height:1.4}
+.msg.me{align-self:flex-end;background:linear-gradient(120deg,rgba(245,197,66,.85),rgba(245,197,66,.6));color:#1a1204;border-bottom-right-radius:5px}
+.msg.them{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.sys{align-self:center;background:none;color:var(--mut2);font-size:12px;padding:2px}
+.msg small{display:block;font-size:10.5px;opacity:.75;margin-bottom:2px}
+.quickrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.quickrow button{border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:12.5px;color:var(--mut);min-height:38px}
+.quickrow button:hover{color:var(--gold2);border-color:rgba(245,197,66,.5)}
+.chatrow{display:flex;gap:8px;margin-top:10px}
+.chatrow input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+.starpick{font-size:30px;letter-spacing:6px;color:#3a4670;cursor:pointer;user-select:none}
+.starpick span.on{color:var(--gold)}
+#qrCode{background:#fff;border-radius:12px;padding:10px;display:inline-block;line-height:0}
+#qrCode svg{width:148px;height:148px}
+@media (max-width:430px){
+  #livemap{height:330px}
+  .maplegend .chip,.maphud .chip{padding:4px 8px;font-size:11px}
+  .classes{grid-template-columns:1fr}
+  .fare .big{font-size:23px}
+  main{padding:14px 12px 24px}
+  .card{padding:14px}
+}
+</style>
+<meta property="og:title" content="Omni Rides | Book a Ride — Rideshare & Airport Rides · Smoker-Friendly, 420-Friendly & Pet-Friendly Rides · Pay for a Ride with Bitcoin" />
+<meta property="og:description" content="Omni Rides is the rider app for the Omni Rides marketplace: request a ride, choose a smoker-friendly or 420-friendly car when you need one, see your fare before you book, save with first-ride and promo offers, and pay your driver in Bitcoin. Omni Rides owns no cars — independent drivers bring the cars and set their availability. Book airport rides, standard cars, SUVs and premium cars, limousine styles and private jet charters — nationwide across the USA, coast to coast, and downloadable anywhere in the world: use it when you are here, and fly private to the USA through the luxury lane." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Omni Rides | Book a Ride — Rideshare & Airport Rides · Smoker-Friendly, 420-Friendly & Pet-Friendly Rides · Pay for a Ride with Bitcoin" />
+<meta name="twitter:description" content="Omni Rides is the rider app for the Omni Rides marketplace: request a ride, choose a smoker-friendly or 420-friendly car when you need one, see your fare before you book, save with first-ride and promo offers, and pay your driver in Bitcoin. Omni Rides owns no cars — independent drivers bring the cars and set their availability. Book airport rides, standard cars, SUVs and premium cars, limousine styles and private jet charters — nationwide across the USA, coast to coast, and downloadable anywhere in the world: use it when you are here, and fly private to the USA through the luxury lane." />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Omni Rides", "description": "The Omni Rides rider app: request a ride from independent drivers, choose a smoker-friendly or 420-friendly car, see the fare before booking, save with offers and promo codes, and pay in Bitcoin.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "areaServed": "Atlanta, Georgia", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}}</script>
+</head>
+<body>
+<div class="scrim" id="scrim" onclick="toggleSidebar(false)"></div>
+<aside class="sidebar" id="sidebar" aria-label="Omni Rides menu">
+  <div class="row spread"><b style="letter-spacing:.18em">OMNI RIDES</b>
+    <button class="burger" onclick="toggleSidebar(false)" aria-label="Close menu">&#10005;</button></div>
+  <h3>Omni Rides — Rider</h3>
+  <button class="snav" data-nav="rider" onclick="showView('rider');toggleSidebar(false)">Rider <small>book a ride</small></button>
+  <button class="snav" data-nav="auth" onclick="showView('auth');toggleSidebar(false)">Members <small>sign in / join</small></button>
+  <button class="snav" data-nav="messages" onclick="showView('messages');toggleSidebar(false)">Messages <small>trip &amp; support</small></button>
+  <button class="snav" data-nav="savings" onclick="showView('savings');toggleSidebar(false)">Savings <small>offers, promos &amp; awards</small></button>
+  <button class="snav" data-nav="driveaway" onclick="showView('driveaway');toggleSidebar(false)">Driveaway <small>get a car moved</small></button>
+  <button class="snav" data-nav="luxury" onclick="showView('luxury');toggleSidebar(false)">Luxury Lane <small>limo &amp; private jet</small></button>
+  <button class="snav" data-nav="assistant" onclick="showView('assistant');toggleSidebar(false)">Assistant <small>ask Omni Rides</small></button>
+  <button class="snav" data-nav="install" onclick="showView('install');toggleSidebar(false)">Install <small>add to home screen</small></button>
+  <p class="tiny mut mt2">Omni Rides is a platform, not a fleet: it owns no cars, employs no drivers, and holds no rider funds. Drivers are independent; fares settle wallet-to-wallet on the Bitcoin blockchain. This is the rider app — driving lives in the separate Omni Rides Driver app.</p>
+</aside>
+
+<header>
+  <div class="hwrap">
+    <button class="burger" onclick="toggleSidebar(true)" aria-label="Open the Omni Rides menu">
+      <svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 5h16M2 10h16M2 15h16" stroke="#eef2ff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2 L21 20 L12 16.4 L3 20 Z" fill="#f5c542" opacity=".92"/><path d="M12 6.5 L17.5 17.5 L12 14.8 L6.5 17.5 Z" fill="#39d5ff" opacity=".85"/></svg>
+      </div>
+      <div>
+        <h1>OMNI RIDES</h1>
+        <small>Rides &middot; Bitcoin &middot; Worldwide</small>
+      </div>
+    </div>
+    <nav class="roles" aria-label="Omni Rides rider app"><button id="tab-rider" class="on" onclick="showView('rider')">Rider</button></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Welcome to Omni Rides">
+    <h2>Your ride, your way — <em>even smoker-friendly.</em></h2>
+    <p>Omni Rides is the rideshare marketplace for riders: independent drivers bring the cars, you bring the trip, and Omni Rides connects you — with the fare shown before you book and paid wallet-to-wallet — Bitcoin, Bitcoin credits, or Alpine Gold gold-backs. And if you smoke, say so: Omni Rides matches you with drivers who welcome it. No other ride app asks.</p>
+    <div class="herocta">
+      <button class="btn gold" onclick="showView('auth')">Join Omni Rides — Ride</button>
+      <button class="btn ghost" onclick="showView('rider')">Book a Ride</button>
+    </div>
+    <div class="herofeats">
+      <span class="chip hot"><b>Smoker-friendly matching</b>&nbsp; riders ask, drivers welcome</span>
+      <span class="chip hot"><b>420-friendly matching</b>&nbsp; riders ask, drivers welcome</span>
+      <span class="chip">Fare shown <b>before you book</b></span>
+      <span class="chip">Paid <b>wallet-to-wallet</b> — no card, no middleman holding your money</span>
+      <span class="chip"><b>Nationwide</b> — coast to coast · downloadable worldwide</span>
+    </div>
+  </section>
+
+
+  <div class="grid">
+    <!-- MAP -->
+    <section class="card" id="mapCard" aria-label="Trip map">
+      <h2>Live Trip Map</h2>
+      <div class="mapwrap">
+        <div id="livemap" class="hidden" role="img" aria-label="Live street map of Fort Valley, Georgia — your route and your car, followed in real time"></div>
+        <svg id="citymap" viewBox="0 0 800 560" role="img" aria-label="Stylized city map showing Omni Rides pickup points, the route, and the car">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0d1430"/><stop offset="1" stop-color="#0a0f22"/>
+            </linearGradient>
+            <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#123a5e"/><stop offset="1" stop-color="#0e2c49"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="560" fill="url(#sky)"/>
+          <!-- river -->
+          <path d="M0,486 C160,452 260,512 420,492 C580,472 660,516 800,486 L800,560 L0,560 Z" fill="url(#river)" opacity=".9"/>
+          <!-- parks -->
+          <rect x="52" y="52" width="120" height="86" rx="14" fill="#10301f"/>
+          <rect x="596" y="238" width="132" height="92" rx="14" fill="#10301f"/>
+          <rect x="86" y="238" width="96" height="70" rx="12" fill="#0e2a1c"/>
+          <!-- street grid -->
+          <g stroke="#1d2a4d" stroke-width="13">
+            <line x1="0" y1="110" x2="800" y2="110"/><line x1="0" y1="200" x2="800" y2="200"/>
+            <line x1="0" y1="290" x2="800" y2="290"/><line x1="0" y1="380" x2="800" y2="380"/><line x1="0" y1="470" x2="800" y2="470"/>
+            <line x1="110" y1="0" x2="110" y2="560"/><line x1="230" y1="0" x2="230" y2="560"/>
+            <line x1="350" y1="0" x2="350" y2="560"/><line x1="470" y1="0" x2="470" y2="560"/>
+            <line x1="590" y1="0" x2="590" y2="560"/><line x1="710" y1="0" x2="710" y2="560"/>
+          </g>
+          <g stroke="#2b3c68" stroke-width="2" stroke-dasharray="10 12">
+            <line x1="0" y1="110" x2="800" y2="110"/><line x1="0" y1="200" x2="800" y2="200"/>
+            <line x1="0" y1="290" x2="800" y2="290"/><line x1="0" y1="380" x2="800" y2="380"/><line x1="0" y1="470" x2="800" y2="470"/>
+            <line x1="110" y1="0" x2="110" y2="560"/><line x1="230" y1="0" x2="230" y2="560"/>
+            <line x1="350" y1="0" x2="350" y2="560"/><line x1="470" y1="0" x2="470" y2="560"/>
+            <line x1="590" y1="0" x2="590" y2="560"/><line x1="710" y1="0" x2="710" y2="560"/>
+          </g>
+          <!-- blocks -->
+          <g fill="#141d3a">
+            <rect x="128" y="126" width="84" height="58" rx="6"/><rect x="248" y="36" width="84" height="58" rx="6"/>
+            <rect x="368" y="126" width="84" height="58" rx="6"/><rect x="488" y="36" width="84" height="58" rx="6"/>
+            <rect x="608" y="126" width="84" height="58" rx="6"/><rect x="128" y="306" width="84" height="58" rx="6"/>
+            <rect x="248" y="216" width="84" height="58" rx="6"/><rect x="368" y="306" width="84" height="58" rx="6"/>
+            <rect x="488" y="216" width="84" height="58" rx="6"/><rect x="128" y="396" width="84" height="58" rx="6"/>
+            <rect x="368" y="36" width="84" height="58" rx="6"/><rect x="608" y="396" width="84" height="40" rx="6"/>
+          </g>
+          <path id="routePath" class="route" d="" fill="none" stroke="#f5c542" stroke-width="4" stroke-linecap="round" opacity="0"/>
+          <g id="pins"></g>
+          <g id="carMarker" opacity="0">
+            <circle class="pulse" cx="0" cy="0" r="10" fill="rgba(57,213,255,.5)"/>
+            <circle cx="0" cy="0" r="11" fill="#39d5ff" stroke="#06222e" stroke-width="2"/>
+            <path d="M-5.5,2.5 L0,-6 L5.5,2.5 L0,0.8 Z" fill="#06222e"/>
+          </g>
+        </svg>
+        <div class="maphud">
+          <span class="chip">Status: <b id="hudStatus">Ready</b></span>
+          <span class="chip">Route: <b id="hudRoute">—</b></span>
+        </div>
+        <div class="maplegend">
+          <span class="chip"><span class="dot" style="background:var(--gold)"></span>Pickup</span>
+          <span class="chip"><span class="dot" style="background:var(--cyan)"></span>Destination</span>
+          <span class="chip"><span class="dot" style="background:#8fa0c4"></span>Omni Rides point</span>
+        </div>
+      </div>
+      <p class="small mt" id="mapNote" style="color:var(--gold2)">Loading the live street map…</p>
+      <div class="addrrow">
+        <input id="addrInp" type="text" placeholder="Or type an address — Omni Rides finds your nearest pickup point" autocomplete="off"
+               onkeydown="if(event.key==='Enter'){searchAddress()}">
+        <button class="btn ghost sm" onclick="searchAddress()">Find</button>
+      </div>
+      <div class="small mut" id="addrMsg" style="margin-top:6px"></div>
+      <p class="small mut mt">Tap any two points on the map to set pickup and destination, or use the lists — Omni Rides works the same on a phone, a tablet, or a computer. Street map &copy; OpenStreetMap contributors &middot; tiles by OpenFreeMap &middot; routing by OSRM &middot; address lookup by Nominatim — open source, every piece.</p>
+    </section>
+
+    <!-- SIDE PANEL -->
+    <div>
+      <!-- MEMBER AUTH -->
+      <section class="card" id="authCard" aria-label="Member sign in" style="margin-bottom:18px">
+        <div id="authOut">
+          <h2>Members</h2>
+          <p class="small mut">Omni Rides runs on members. This is the rider app: join once and ride — book, track, save, and pay your driver from here. Driving and the admin console live in the separate Omni Rides Driver app.</p>
+          <div id="authForms">
+            <input class="inp" id="auName" type="text" autocomplete="name" placeholder="Your name">
+            <input class="inp" id="auEmail" type="email" autocomplete="email" placeholder="Email">
+            <input class="inp" id="auPass" type="password" autocomplete="current-password" placeholder="Password">
+            <div id="joinExtra" class="hidden">
+              <p class="tiny mut">Riders join here — name, email, and a password, from anywhere in the world. Driving is a separate app, <b style="color:var(--gold2)">Omni Rides Driver</b>, for businesses only; it is not part of this rider app.</p>
+              <select class="sel" id="auCountry" style="margin-top:8px" onchange="riderCountryChange()">
+                <option value="">Your country — anywhere in the world</option>
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="Mexico">Mexico</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Ireland">Ireland</option>
+                <option value="France">France</option>
+                <option value="Germany">Germany</option>
+                <option value="Spain">Spain</option>
+                <option value="Italy">Italy</option>
+                <option value="Netherlands">Netherlands</option>
+                <option value="Switzerland">Switzerland</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="Saudi Arabia">Saudi Arabia</option>
+                <option value="Qatar">Qatar</option>
+                <option value="India">India</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Nigeria">Nigeria</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Kenya">Kenya</option>
+                <option value="South Africa">South Africa</option>
+                <option value="Jamaica">Jamaica</option>
+                <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                <option value="Barbados">Barbados</option>
+                <option value="Bahamas">Bahamas</option>
+                <option value="Brazil">Brazil</option>
+                <option value="Colombia">Colombia</option>
+                <option value="Japan">Japan</option>
+                <option value="South Korea">South Korea</option>
+                <option value="China">China</option>
+                <option value="Australia">Australia</option>
+                <option value="New Zealand">New Zealand</option>
+                <option value="Philippines">Philippines</option>
+                <option value="Dominican Republic">Dominican Republic</option>
+                <option value="Haiti">Haiti</option>
+                <option value="Egypt">Egypt</option>
+                <option value="Morocco">Morocco</option>
+                <option value="Ethiopia">Ethiopia</option>
+                <option value="Cameroon">Cameroon</option>
+                <option value="Ivory Coast">Ivory Coast</option>
+                <option value="Senegal">Senegal</option>
+                <option value="Liberia">Liberia</option>
+                <option value="Sierra Leone">Sierra Leone</option>
+                <option value="Guyana">Guyana</option>
+                <option value="Belize">Belize</option>
+                <option value="Panama">Panama</option>
+                <option value="Costa Rica">Costa Rica</option>
+                <option value="Portugal">Portugal</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Norway">Norway</option>
+                <option value="Denmark">Denmark</option>
+                <option value="Poland">Poland</option>
+                <option value="Turkey">Turkey</option>
+                <option value="Israel">Israel</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="Indonesia">Indonesia</option>
+                <option value="Vietnam">Vietnam</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Argentina">Argentina</option>
+                <option value="Chile">Chile</option>
+                <option value="Peru">Peru</option>
+                <option value="Venezuela">Venezuela</option>
+                <option value="Other country">Other country</option>
+              </select>
+              <input class="inp" id="auCity" type="text" placeholder="Your city" style="margin-top:8px">
+              <input class="inp" id="auNatId" type="text" placeholder="Your ID — your country's ID number (optional)" style="margin-top:8px">
+              <div class="tiny mut" id="auIdHint" style="margin-top:5px">Pick your country and this adapts: your country's own ID type. A U.S. Social Security number is never asked for, anywhere in Omni Rides.</div>
+            </div>
+            <div class="row mt">
+              <button class="btn gold" style="flex:1" onclick="authSubmit()" id="authGo">Sign In</button>
+              <button class="btn ghost" style="flex:1" onclick="toggleJoin()" id="authSwap">New here? Join Omni Rides</button>
+            </div>
+            <div class="small mt" id="authMsg" style="color:var(--gold2)"></div>
+            <p class="tiny mut mt">Joining includes reading and accepting the Rider Agreement — it opens before your account is created.</p>
+          </div>
+        </div>
+        <div id="authIn" class="hidden">
+          <div class="authbar">
+            <div class="avatar" id="meAvatar">—</div>
+            <div class="who"><b id="meName">Member</b><div class="small mut" id="meRole">Member</div></div>
+            <button class="btn ghost sm" onclick="signOut()">Sign out</button>
+          </div>
+        </div>
+      </section>
+      <!-- RIDER -->
+      <section class="card" id="view-rider" aria-label="Rider">
+        <h2>Book a Ride</h2>
+        <p class="small mut"><b style="color:var(--txt)">Omni Rides is nationwide — coast to coast.</b> Download the app anywhere in the world and use it the moment you're in the United States. Every class below is presented with the same care — on Omni Rides, every rider is made to feel important. Rides run where drivers have joined; joining is open in every state right now.</p>
+        <div class="notice" style="margin-bottom:14px"><b>Preview.</b> This build matches you on this device so you can see how riding works. When the Omni Rides service launches in 2027, this rider app connects to the same live service as the Omni Rides Driver app, and your requests go to real drivers near you.</div>
+        <label class="fl" for="pickup">Pickup</label>
+        <select class="sel" id="pickup" onchange="onRouteChange()"></select>
+        <button class="btn ghost sm mt" id="geoBtn" onclick="useMyLocation()">&#9673; Use my location</button>
+        <span class="small mut" id="geoMsg" style="margin-left:8px"></span>
+        <label class="fl" for="dest">Destination</label>
+        <select class="sel" id="dest" onchange="onRouteChange()"></select>
+
+        <label class="fl">Ride class</label>
+        <div class="classes" id="classes">
+          <button class="cls on" data-cls="standard" onclick="setClass('standard')"><b>Standard Car</b><span>A beautiful ride, every time — you are looked after</span></button>
+          <button class="cls" data-cls="suv" onclick="setClass('suv')"><b>SUV</b><span>Room for everyone, arriving in style</span></button>
+          <button class="cls" data-cls="pet" onclick="setClass('pet')"><b>Pet-Friendly</b><span>Your companion rides with you, welcome aboard</span></button>
+          <button class="cls" data-cls="smoker" onclick="setClass('smoker')"><b>Smoker-Friendly</b><span>Drivers who welcome it — no judgment, just your ride</span></button>
+          <button class="cls" data-cls="smokefree" onclick="setClass('smokefree')"><b>Smoke-Free</b><span>Fresh, spotless cars, every time</span></button>
+          <button class="cls" data-cls="f420" onclick="setClass('f420')"><b>420-Friendly</b><span>Drivers who welcome it — relax and ride</span></button>
+          <button class="cls" data-cls="premium" onclick="setClass('premium')"><b>Premium</b><span>Top-tier cars and top-rated drivers</span></button>
+          <button class="cls" data-cls="limo" onclick="setClass('limo')"><b>Limousine</b><span>Chauffeur class — choose your style</span></button>
+          <button class="cls" data-cls="jet" onclick="setClass('jet')"><b>Private Jet</b><span>The sky, on your schedule — worldwide into the U.S.</span></button>
+        </div>
+
+        <div class="row spread mt2">
+          <div><b>Smoker-friendly car</b><div class="small mut">Match me only with drivers who allow smoking in the car.</div></div>
+          <button class="switch" id="smokerSw" role="switch" aria-checked="false" aria-label="Smoker-friendly car" onclick="toggleSmokerPref()"></button>
+        </div>
+
+        <div class="row spread mt2">
+          <div><b>420-friendly car</b><div class="small mut">Match me only with drivers whose car is 420-friendly.</div></div>
+          <button class="switch" id="f420Sw" role="switch" aria-checked="false" aria-label="420-friendly car" onclick="toggle420Pref()"></button>
+        </div>
+
+        <div class="fare mt2" id="fareBox">
+          <div class="row spread"><span class="mut small">Fare quote</span><span class="tag b" id="fareDist">— km</span></div>
+          <div class="big" id="fareBtc">— <small>BTC</small></div>
+          <div class="kv"><span>Distance fare</span><b id="fareBase">—</b></div>
+          <div class="kv hidden" id="fareDiscRow"><span>First ride −33%</span><b id="fareDisc" style="color:var(--grn)">—</b></div>
+          <div class="kv hidden" id="farePromoRow"><span>Promo</span><b id="farePromo" style="color:var(--grn)">—</b></div>
+        </div>
+
+        <div class="row mt2">
+          <input class="inp" id="promoInp" type="text" placeholder="Promo code" style="flex:1;margin-top:0">
+          <button class="btn ghost sm" onclick="applyPromo('promoInp')">Apply code</button>
+        </div>
+        <div class="small mt" id="promoMsg" style="color:var(--gold2)"></div>
+        <div class="row spread mt2">
+          <div><b>Favorite driver first</b><div class="small mut">Ask for one of your favorite drivers — if they are on and nearby, they get your ride first.</div></div>
+          <button class="switch" id="favSw" role="switch" aria-checked="false" aria-label="Request a favorite driver" onclick="toggleFavPref()"></button>
+        </div>
+        <button class="btn gold block mt2" id="reqBtn" onclick="requestRide()">Request Ride</button>
+
+        <div id="rideStatus" class="hidden">
+          <div class="steps" id="steps">
+            <div class="step" data-s="0">Requested</div>
+            <div class="step" data-s="1">Matched</div>
+            <div class="step" data-s="2">En&nbsp;route</div>
+            <div class="step" data-s="3">On&nbsp;trip</div>
+            <div class="step" data-s="4">Arrived</div>
+          </div>
+          <div class="drvcard mt" id="drvCard">
+            <div class="avatar" id="drvAvatar">—</div>
+            <div style="flex:1;min-width:0">
+              <b id="drvName">Finding your driver…</b>
+              <div class="small mut" id="drvMeta">Omni Rides is matching you with a nearby independent driver.</div>
+              <div class="stars" id="drvStars"></div>
+              <div class="small" id="drvPlate"></div>
+            </div>
+            <span class="tag b" id="drvEta"></span>
+          </div>
+          <button class="btn ghost block mt hidden" id="favBtn" onclick="void(0)">☆ Favorite</button>
+          <div id="drvPinBox" class="notice mt hidden">Your trip PIN: <b id="drvPin" style="font-size:19px;letter-spacing:.3em">····</b>
+            <div class="small">Give this PIN to your driver — they must enter it to start your trip. It makes sure you get in the right car.</div></div>
+          <div class="row mt">
+            <button class="btn ghost sm" style="flex:1" onclick="shareTrip()">Share this trip</button>
+            <button class="btn sm" style="flex:1;background:linear-gradient(120deg,#e6455a,#c22e42);color:#fff" onclick="sosTrip()">SOS — Emergency</button>
+          </div>
+          <div class="small mt" id="shareMsg" style="color:var(--gold2)"></div>
+          <div id="sosBox" class="hidden mt" style="border:1px solid rgba(255,107,122,.5);background:rgba(255,107,122,.08);border-radius:12px;padding:12px 14px"></div>
+          <p class="tiny mut mt">Sharing sends a trip summary from this device — driver, car, plate, route, and trip status — to paste to a trusted contact in any messenger. Live tracking links arrive when the Omni Rides server is live. SOS is not monitored by Omni Rides: it puts your location, your driver, and the plate in front of you fast, with the emergency number. In an emergency, call 911.</p>
+          <button class="btn ghost block mt" id="cancelBtn" onclick="cancelRide()">Cancel request</button>
+        </div>
+
+        <div id="riderTrips" class="mt2"></div>
+        <div id="riderAwards" class="mt2"></div>
+      </section>
+
+    </div>
+  </div>
+
+        <section class="card mt2 hidden" id="payBox" aria-label="Pay your driver">
+          <h3>Pay your driver</h3>
+          <p class="small mut">Pay from your own wallet, in the asset you choose — Bitcoin, Bitcoin credits (WEALTHTICKET and PERFECTCERTS), or Alpine Gold gold-backs: the same set accepted across the Omni Rides family, the same set FinSwap accepts. Bitcoin payments settle on the Bitcoin blockchain, worldwide. Omni Rides never holds your coins; the fare you see is the fare you pay, and it goes to your driver.</p>
+          <div class="payopts mt">
+            <button class="payopt on" data-pay="btc" onclick="setPay('btc')">
+              <span class="ic" style="background:rgba(245,197,66,.16);color:var(--gold)">&#8383;</span>
+              <span><b>Bitcoin</b><span>Pay the fare in BTC from your own wallet</span></span>
+            </button>
+            <button class="payopt" data-pay="wealth" onclick="setPay('wealth')">
+              <span class="ic" style="background:rgba(120,200,255,.14);color:#7cc4ff">W</span>
+              <span><b>WEALTHTICKET</b><span>Bitcoin credit — a Counterparty asset, spendable on FinSwap</span></span>
+            </button>
+            <button class="payopt" data-pay="perfect" onclick="setPay('perfect')">
+              <span class="ic" style="background:rgba(190,160,255,.14);color:#bda2ff">P</span>
+              <span><b>PERFECTCERTS</b><span>Bitcoin credit — a Counterparty asset, spendable on FinSwap</span></span>
+            </button>
+            <button class="payopt" data-pay="gold" onclick="setPay('gold')">
+              <span class="ic" style="background:rgba(245,197,66,.22);color:var(--gold)">Au</span>
+              <span><b>Alpine Gold gold-back</b><span>Gold-backed currency, accepted across the family</span></span>
+            </button>
+          </div>
+          <div style="text-align:center;margin-top:14px">
+            <div id="qrCode" aria-label="Payment slip QR code"></div>
+            <div class="tiny mut mt">Payment slip — trip and fare in one code.<br>Scan it with your wallet app to line up the payment.</div>
+          </div>
+          <div class="kv mt"><span>Amount due</span><b id="payAmt">—</b></div>
+          <label class="fl" for="payAddr">Driver's receive address</label>
+          <input class="inp" id="payAddr" type="text" placeholder="Paste your driver's public Bitcoin address" oninput="if(S.current)renderSlip(S.current)" style="margin-top:0">
+          <div class="small mut" id="payAddrNote">Your driver shares their public address with you — Omni Rides never invents one, and never touches keys.</div>
+          <div class="row mt">
+            <button class="btn gold" id="walletLink" style="flex:1" onclick="openWallet()">Open in My Wallet</button>
+            <button class="btn ghost" id="verifyBtn" style="flex:1" onclick="verifyPayment()">Verify on the Blockchain</button>
+          </div>
+          <div class="small mt" id="verifyMsg" style="color:var(--mut)"></div>
+          <button class="btn cyan block mt" id="payBtn" onclick="payNow()">I've Sent It — Mark Trip Paid</button>
+          <div id="payDone" class="okbox mt hidden"><b>Payment sent.</b> <span class="small">Your trip is paid and closed, and your driver has been credited.</span></div>
+          <div id="rateBox" class="hidden mt">
+            <h3>Rate your driver</h3>
+            <div class="starpick" id="starPick" role="radiogroup" aria-label="Rate your driver from 1 to 5 stars">
+              <span data-v="1">&#9733;</span><span data-v="2">&#9733;</span><span data-v="3">&#9733;</span><span data-v="4">&#9733;</span><span data-v="5">&#9733;</span>
+            </div>
+            <input class="inp" id="rateComment" type="text" placeholder="Add a comment for your driver (optional)" style="margin-top:8px">
+            <div class="small mut" id="rateMsg">Tap the stars — your rating and comment go straight onto your driver's record.</div>
+          </div>
+        </section>
+
+  <!-- MESSAGES -->
+  <section class="card mt2 hidden" id="chatCard" aria-label="Messages">
+    <div class="row spread">
+      <h2 style="margin:0">Messages</h2>
+      <div class="roles" style="margin:0">
+        <button id="chatTabTrip" class="on" onclick="setThread('trip')">Your trip</button>
+        <button id="chatTabSupport" onclick="setThread('support')">Omni Rides support</button>
+      </div>
+    </div>
+    <div class="chatlog mt" id="chatLog"></div>
+    <div class="quickrow" id="quickRow"></div>
+    <div class="chatrow">
+      <input id="chatInp" type="text" placeholder="Write a message…" autocomplete="off"
+             onkeydown="if(event.key==='Enter'){sendChat()}">
+      <button class="btn gold" onclick="sendChat()">Send</button>
+    </div>
+    <p class="tiny mut mt">Rider-to-driver chat opens the moment a trip is matched. Support messages go to the Administrator.</p>
+  </section>
+
+  <!-- OMNI RIDES ASSISTANT — open-source AI layer -->
+  <section class="card mt2 hidden" id="aiCard" aria-label="Omni Rides Assistant">
+    <div class="row spread">
+      <h2 style="margin:0">Omni Rides Assistant</h2>
+      <span class="tag g">Free &middot; Open AI &middot; On-device</span>
+    </div>
+    <p class="small mut mt">Book by talking: <i>&ldquo;Take me to the Airport&rdquo;</i>, <i>&ldquo;How much is a ride to Sky Hub?&rdquo;</i>,
+      <i>&ldquo;How do I pay?&rdquo;</i> The assistant runs on open-source AI — no account, no paid service, nothing leaves your phone.
+      <span id="aiStatus">Built-in assistant is answering.</span></p>
+    <div class="chatlog mt" id="aiLog"></div>
+    <div class="quickrow" id="aiQuick"></div>
+    <div class="chatrow">
+      <input id="aiInp" type="text" placeholder="Ask Omni Rides, or say where you're going…" autocomplete="off"
+             onkeydown="if(event.key==='Enter'){askAI()}">
+      <button class="btn gold" onclick="askAI()">Ask</button>
+    </div>
+    <div class="row mt">
+      <button class="btn ghost sm" id="aiModelBtn" onclick="enableSmartModel()">Turn on the smart open model (Qwen2.5, free download)</button>
+      <span class="small mut" id="aiModelMsg">Optional: a small open model that runs in your browser on capable devices. The built-in assistant works everywhere, with no download.</span>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section class="card mt2 hidden" id="view-install" aria-label="Install Omni Rides">
+    <h2>Install Omni Rides — Rider</h2>
+    <p class="small mut">Omni Rides is a web app you can install on your phone today — no store needed. Installing puts the Omni Rides icon on your home screen and opens it full-screen, like a regular app.</p>
+    <h3>On iPhone (Safari)</h3>
+    <p class="small mut">1. Open this page in Safari.<br>2. Tap the Share button.<br>3. Tap &ldquo;Add to Home Screen&rdquo;.<br>4. Tap Add — Omni Rides now sits on your home screen.</p>
+    <h3>On Android (Chrome)</h3>
+    <p class="small mut">1. Open this page in Chrome.<br>2. Tap the menu (three dots).<br>3. Tap &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.<br>4. Confirm — Omni Rides now sits on your home screen.</p>
+    <div class="notice mt">Store status, stated plainly: web install works today. The Google Play submission for Omni Rides is queued and is not yet live, and there is no Apple App Store listing yet.</div>
+  </section>
+
+  <!-- CONNECTIONS -->
+  <section class="card mt2 hidden" id="view-connections" aria-label="Connections">
+    <h2>Connections</h2>
+    <p class="small mut">Omni Rides is one of the Omni-Present Solutions apps. Each app runs in its own lane; these are the connections, kept in one place.</p>
+    <div class="connlist mt">
+      <a href="https://champlainflyer.com">Excalibur Line <small>travel</small></a>
+      <a href="https://energysc.org">FinSwap <small>finance</small></a>
+      <a href="https://emperorjayel-ops.github.io/hiiyah-earthnet">HIIYAH <small>telecom</small></a>
+      <a href="https://emperorjayel-ops.github.io/dominion-network">Dominion Network <small>media</small></a>
+      <a href="https://emperorjayel-ops.github.io/pmi-gods-eye">PMI God's Eye <small>academy</small></a>
+      <a href="https://emperorjayel-ops.github.io/clear-magic-mall/">Clear Magic Mall <small>products marketplace</small></a>
+      <a href="../clear-magic-mall/index.html">Clear Magic Mall <small>products — local copy</small></a>
+      <a href="../sleep-over/index.html">Sleep Over <small>stays</small></a>
+    </div>
+    <p class="small mut mt">Omni Rides fares settle wallet-to-wallet in Bitcoin.</p>
+  </section>
+
+  <!-- NEED A CAR -->
+  
+
+
+
+  <!-- RIDER AGREEMENT -->
+  <section class="card mt2 hidden" id="view-rider-agreement" aria-label="Rider Agreement">
+    <h2>Rider Agreement — Omni Rides</h2>
+    <p class="small mut">This is the agreement a rider member accepts at sign-up, before the member account activates.</p>
+    <div class="notice mt" style="text-align:left">
+      <p><b>What riders pay.</b> You pay the <b>fare shown for your ride</b> in the app — that is the fare you see before you pay.</p>
+      <p><b>First-ride promotion.</b> Riders receive <b>33% off their first ride</b>.</p>
+      <p><b>Payments.</b> You pay from your own wallet in any asset Omni Rides accepts — <b>Bitcoin, Bitcoin credits (WEALTHTICKET and PERFECTCERTS), or Alpine Gold gold-backs</b>. Bitcoin payments settle on the Bitcoin blockchain. Omni Rides never holds your coins and never asks for a private key or seed phrase.</p>
+      <p><b>The platform.</b> Omni Rides owns no cars and employs no drivers; independent driver members carry rider members.</p>
+    </div>
+    <label class="row mt" style="justify-content:flex-start;gap:9px"><input type="checkbox" id="raCheck"> <span>I have read and I accept the Rider Agreement above.</span></label>
+    <label class="fl" for="raName">Type your full name to accept</label>
+    <input class="inp" id="raName" type="text" autocomplete="name" placeholder="Your full name">
+    <div class="row mt">
+      <button class="btn gold" style="flex:1" onclick="acceptAgreement('rider')">Accept — Continue Joining</button>
+      <button class="btn ghost" style="flex:1" onclick="showView('auth')">Back to Members</button>
+    </div>
+    <div class="small mt" id="raMsg" style="color:var(--gold2)"></div>
+    <p class="tiny mut mt">Honest record note: your acceptance is recorded on this device only — in this browser's local storage. It is not sent to a server, and it does not leave this device.</p>
+  </section>
+
+  <!-- SAVINGS -->
+  <section class="card mt2 hidden" id="view-savings" aria-label="Your savings">
+    <h2>Savings — Your Money Back</h2>
+    <p class="small mut">The rider side of Omni Rides is the saving side: offers, promo codes, and award credits, all in one place. What you save shows here — nobody else's numbers, just yours.</p>
+    <h3>Your offers</h3>
+    <div class="notice"><b>First ride — 33% off.</b> Your first paid ride on Omni Rides carries 33% off the fare, applied automatically before you pay. <span id="firstRideState"></span></div>
+    <div id="couponList" class="mt"></div>
+    <h3>Promo code</h3>
+    <p class="small mut">Have a promo code? Enter it here or on the booking card — it applies to your next fare quote.</p>
+    <div class="row"><input class="inp" id="promoInp2" type="text" placeholder="Promo code — e.g. WELCOME10" style="flex:1;margin-top:0">
+    <button class="btn gold sm" onclick="applyPromo('promoInp2')">Apply</button></div>
+    <div class="small mt" id="promoMsg2" style="color:var(--gold2)"></div>
+    <h3>Your savings wallet</h3>
+    <div class="fare">
+      <div class="kv"><span>Saved on fares so far</span><b id="saveTotal" style="color:var(--grn)">0 BTC</b></div>
+      <div class="kv"><span>Your award credits</span><b id="saveAwards">0 BTC</b></div>
+    </div>
+    <div id="saveAwardsList" class="mt"></div>
+    <h3>Your favorite drivers</h3>
+    <div id="favList"><p class="small mut">No favorites yet. After a trip, tap the star on your driver's card and they land here — then ask for a favorite when you book and Omni Rides tries them first.</p></div>
+    <p class="tiny mut mt">Promo codes are set by the Administrator. In this preview build the current codes are the ones listed above; on the live service they are managed from the Administrator's console and pushed to this app.</p>
+  </section>
+
+  <!-- DRIVEAWAY (customer posting) -->
+  <section class="card mt2 hidden" id="view-driveaway" aria-label="Driveaway — get a car moved">
+    <h2>Driveaway — Get a Car Moved</h2>
+    <p class="small mut">Need a car driven to another city or state? Post the job here. An Omni Rides driveaway driver — signed up and approved for driveaway work separately — picks your car up and drives it there. You pay Omni Rides in Bitcoin, and Omni Rides pays the driver. No car of your own is being rented; your car is the one that travels.</p>
+    <label class="fl" for="daVehicle">Vehicle</label>
+    <input class="inp" id="daVehicle" type="text" placeholder="e.g. 2021 Toyota Camry, Silver">
+    <label class="fl" for="daFrom">Pick up in</label>
+    <input class="inp" id="daFrom" type="text" placeholder="City, State — e.g. Warner Robins, GA">
+    <label class="fl" for="daTo">Deliver to</label>
+    <input class="inp" id="daTo" type="text" placeholder="City, State — e.g. Nashville, TN">
+    <label class="fl" for="daWhen">Date needed</label>
+    <input class="inp" id="daWhen" type="date">
+    <label class="fl" for="daMiles">Trip distance (miles, your best estimate)</label>
+    <input class="inp" id="daMiles" type="text" inputmode="numeric" placeholder="e.g. 320" oninput="driveQuote()">
+    <div class="fare mt2">
+      <div class="kv"><span>Your price (estimate)</span><b id="daPrice">—</b></div>
+    </div>
+    <p class="tiny mut">The estimate is priced per mile at the current driveaway rate and confirmed before any driver is sent. You pay Omni Rides in Bitcoin from your own wallet — Omni Rides never holds your coins.</p>
+    <button class="btn gold block mt" onclick="postDriveaway()">Post the Job</button>
+    <div class="small mt" id="daMsg" style="color:var(--gold2)"></div>
+    <div id="daMyJobs" class="mt2"></div>
+    <p class="tiny mut mt">Preview note: in this build your job is recorded on this device and shown on your list below. On the live service it posts straight to Omni Rides' own driveaway board, where approved driveaway drivers pick their jobs.</p>
+  </section>
+
+
+  <!-- LUXURY — LIMOUSINE & PRIVATE JET -->
+  <section class="card mt2 hidden" id="view-luxury" aria-label="Limousine and private jet">
+    <h2>The Luxury Lane — Limousine &amp; Private Jet</h2>
+    <p class="small mut">Some rides deserve more than a car. Book a chauffeur-driven limousine, or charter a private jet — arranged for you by Omni Rides. <b>How it works, plainly:</b> you request, you get a quote, you pay <b>Omni Rides</b> — Bitcoin, Bitcoin credits, or Alpine Gold gold-backs — and Omni Rides takes care of the booking with our partner for you. You never pay the partner directly. <b>Honest stage note:</b> partner arrangements are being signed now; until the lane opens, requests in this preview are recorded and confirmed before any payment is taken on the live service.</p>
+
+    <h3>Limousine — choose your style</h3>
+    <p class="small mut">Every style arrives with a professional chauffeur and the same white-glove care. Pick the style that fits your moment.</p>
+    <label class="fl" for="lxStyle">Limousine style</label>
+    <select class="sel" id="lxStyle">
+      <option value="sedan">Luxury sedan limo — quiet, elegant, executive</option>
+      <option value="stretch">Stretch limo — the classic celebration arrival</option>
+      <option value="suvlimo">SUV limo — commanding presence, room for the group</option>
+    </select>
+    <label class="fl" for="lxFrom">Pick up</label>
+    <input class="inp" id="lxFrom" type="text" placeholder="Address or place — e.g. Hartsfield-Jackson Airport, Atlanta">
+    <label class="fl" for="lxTo">Take me to</label>
+    <input class="inp" id="lxTo" type="text" placeholder="Address or place">
+    <label class="fl" for="lxWhen">Date</label>
+    <input class="inp" id="lxWhen" type="date">
+    <input class="inp" id="lxPax" type="text" inputmode="numeric" placeholder="Passengers — e.g. 4" style="margin-top:8px">
+    <button class="btn gold block mt" onclick="luxQuote('limo')">Request My Quote</button>
+    <div class="fare mt hidden" id="lxQuoteBox">
+      <div class="kv"><span>Your limousine</span><b id="lxQuoteStyle">—</b></div>
+      <div class="kv"><span><b style="color:var(--txt)">Your total — paid to Omni Rides in Bitcoin</b></span><b id="lxQuoteAmt" style="color:var(--grn)">—</b></div>
+    </div>
+    <button class="btn gold block mt hidden" id="lxPayBtn" onclick="luxPay('limo')">Pay Omni Rides</button>
+    <div class="small mt" id="lxMsg" style="color:var(--gold2)"></div>
+
+    <h3 style="margin-top:26px">Private Jet — from anywhere in the world</h3>
+    <p class="small mut"><b>From anywhere in the world — fly private into the United States, arranged by Omni Rides.</b> Visiting the U.S.? Download Omni Rides anywhere in the world and use it the moment you're here — and for the flight in, charter through this page: tell us where in the world you're leaving from and where in the United States you're headed. Omni Rides does not deal with airlines — we deal with our charter partners, and licensed charter operators fly the aircraft.</p>
+    <label class="fl" for="jtFrom">From — any city, any country in the world</label>
+    <input class="inp" id="jtFrom" type="text" placeholder="e.g. London, United Kingdom">
+    <label class="fl" for="jtTo">To — your U.S. destination</label>
+    <input class="inp" id="jtTo" type="text" placeholder="e.g. Atlanta, GA">
+    <label class="fl" for="jtWhen">Departure date</label>
+    <div class="tiny mut">Standard charter requests are booked at least <b>72 hours (3 days)</b> before departure. Inside 72 hours is a rush request — the Administrator approves exceptions.</div>
+    <input class="inp" id="jtWhen" type="date">
+    <select class="sel" id="jtSize" style="margin-top:8px">
+      <option value="light">Light jet — up to 6 guests, swift and private</option>
+      <option value="mid">Midsize jet — up to 8 guests, stand-up cabin comfort</option>
+      <option value="heavy">Heavy jet — up to 14 guests, intercontinental luxury</option>
+    </select>
+    <input class="inp" id="jtPax" type="text" inputmode="numeric" placeholder="Passengers — e.g. 6" style="margin-top:8px">
+    <button class="btn gold block mt" onclick="luxQuote('jet')">Request My Charter Quote</button>
+    <div class="fare mt hidden" id="jtQuoteBox">
+      <div class="kv"><span>Your charter</span><b id="jtQuoteRoute">—</b></div>
+      <div class="kv"><span><b style="color:var(--txt)">Your total — paid to Omni Rides in Bitcoin</b></span><b id="jtQuoteAmt" style="color:var(--grn)">—</b></div>
+    </div>
+    <button class="btn gold block mt hidden" id="jtPayBtn" onclick="luxPay('jet')">Pay Omni Rides</button>
+    <div class="small mt" id="jtMsg" style="color:var(--gold2)"></div>
+    <p class="tiny mut mt">Quotes in this preview are sample quotes — on the live service your final quote is confirmed with our charter partner before you pay. Flights are operated by licensed charter operators; Omni Rides arranges the booking and is your payer of record to the partner.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="small">Omni Rides is a platform, not a fleet: it owns no cars, employs no drivers, and holds no rider funds. Drivers are independent; fares settle wallet-to-wallet on the Bitcoin blockchain.</div>
+  <div class="small mt"><span class="credit">Created by OPS' Broker</span> &middot; Omni Rides &middot; Omni-Present Solutions, Inc. &middot; &copy; 2026 Omni-Present Solutions, Inc. — All rights reserved &middot; <button class="footlink" onclick="showView('connections')">Connections</button> &middot; <button class="footlink" onclick="showView('install')">Install</button></div>
+</footer>
+
+<button id="backTop" class="backtop hidden" onclick="window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'})" aria-label="Back to top">&#8593;</button>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script>
+/* ============================================================
+   OMNI RIDES — RIDER APP. Omni Rides owns no cars: independent
+   driver members bring the cars, rider members bring the trips.
+   This app is the rider side only — saving, booking, paying.
+   Driver pay terms live in the separate Omni Rides Driver app.
+   Created by OPS' Broker
+   ============================================================ */
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var HAS_GSAP = typeof window.gsap !== 'undefined';
+
+/* x/y place each point on the built-in SVG map; lat/lng place the same
+   point on the real streets of Fort Valley, Georgia for the live map. */
+var LOCS = [
+  {id:'downtown', name:'Downtown', x:400, y:300, lat:32.5534, lng:-83.8874},
+  {id:'skyhub',   name:'Sky Hub', x:640, y:120, lat:32.5755, lng:-83.8700},
+  {id:'airport',  name:'Airport', x:700, y:430, lat:32.5105, lng:-83.7672},
+  {id:'academy',  name:'Academy District', x:180, y:140, lat:32.5397, lng:-83.8956},
+  {id:'factory',  name:'Factory District', x:120, y:420, lat:32.5310, lng:-83.9150},
+  {id:'riverside',name:'Riverside', x:560, y:470, lat:32.5280, lng:-83.8560},
+  {id:'nhills',   name:'North Hills', x:300, y:80, lat:32.5850, lng:-83.9050},
+  {id:'oldtown',  name:'Old Town', x:250, y:330, lat:32.5490, lng:-83.8790},
+  {id:'univ',     name:'University', x:520, y:220, lat:32.5425, lng:-83.8900},
+  {id:'market',   name:'Market Square', x:430, y:390, lat:32.5560, lng:-83.8830}
+];
+function loc(id){ for (var i=0;i<LOCS.length;i++) if (LOCS[i].id===id) return LOCS[i]; return LOCS[0]; }
+var CLASSES = {
+  standard:{label:'Standard Car', mult:1},
+  suv:{label:'SUV', mult:1.25},
+  pet:{label:'Pet-Friendly Car', mult:1.1},
+  smoker:{label:'Smoker-Friendly Car', mult:1},
+  smokefree:{label:'Smoke-Free Car', mult:1},
+  f420:{label:'420-Friendly Car', mult:1},
+  premium:{label:'Premium', mult:1.6},
+  limo:{label:'Limousine', mult:0},
+  jet:{label:'Private Jet', mult:0}
+};
+var BASE_BTC = 0.00012, PER_KM_BTC = 0.000085;
+var AIRPORT_PER_KM_BTC = 0.00016;   /* airport fare class — priced per km at its own rate so airport runs pay right */
+
+var S = {
+  view:'rider', cls:'standard', pay:'btc', awards:[], promoApplied:null, wantFav:false, driveJobs:[],
+  me:null,               /* signed-in member */
+  joinMode:false, joinRole:'rider',
+  adminIn:false,
+  drivers:[
+    {id:'d1', name:'Marcus Reed',   car:'2021 Toyota Camry · Silver',   plate:'GA RDE 214', biz:'Reed Rides LLC',         entity:'LLC',         ein:'onfile', rating:4.9, trips:212, status:'approved', online:true,  x:470, y:290, smoker:true,  f420:true, vclass:'standard', petFriendly:false},
+    {id:'d2', name:'Alicia Gomez',  car:'2023 Honda Accord · Blue',     plate:'GA GLD 408', biz:'Gomez Transport Inc.',   entity:'Corporation', ein:'onfile', rating:5.0, trips:340, status:'approved', online:true,  x:350, y:200, smoker:false, f420:false, vclass:'suv', petFriendly:true},
+    {id:'d3', name:'Deshawn Carter',car:'2020 Ford Escape · Black',     plate:'GA ESC 731', biz:'Carter Mobility LLC',    entity:'LLC',         ein:'onfile', rating:4.8, trips:128, status:'approved', online:false, x:230, y:380, smoker:true,  f420:true, vclass:'premium', petFriendly:true},
+    {id:'d4', name:'Priya Nair',     car:'2022 Hyundai Elantra · White', plate:'GA ELN 562', biz:'Nair Travel LLC',        entity:'LLC',         ein:'onfile', rating:4.9, trips:57,  status:'pending',  online:false, x:590, y:290, smoker:false, f420:false}
+  ],
+  ridersSeed:[
+    {name:'Tanya W.', trips:14, paid:0.006210},
+    {name:'James O.', trips:8,  paid:0.003980},
+    {name:'Maria L.', trips:21, paid:0.009340}
+  ],
+  trips:[], requests:[], chat:[], support:[
+    {from:'member', name:'Tanya W.', text:'How do I pay my driver in Bitcoin for my next trip?'}
+  ],
+  current:null,          /* rider's active trip */
+  driverActive:null,     /* trip the signed-in driver member accepted */
+  driverOnline:false,
+  wantSmoker:false,      /* rider preference: smoker-friendly car only */
+  want420:false,         /* rider preference: 420-friendly car only (separate from smoker) */
+  pinNext:'pickup', timers:[]
+};
+(function seedTrips(){
+  var seed = [
+    {from:'market', to:'skyhub', driverId:'d1', fare:0.000612},
+    {from:'oldtown', to:'univ', driverId:'d2', fare:0.000388},
+    {from:'academy', to:'downtown', driverId:'d1', fare:0.000441}
+  ];
+  seed.forEach(function(t,i){
+    S.trips.push({id:'seed'+i, from:t.from, to:t.to, driverId:t.driverId,
+      rider:'Member', fare:t.fare, status:'Paid', cls:'standard'});
+  });
+})();
+
+/* ---------- formatting ---------- */
+function btc(n){ return n.toFixed(6) + ' BTC'; }
+function sats(n){ return Math.round(n*1e8).toLocaleString('en-US') + ' sats'; }
+function initials(name){ return name.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase(); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function later(fn, ms){ S.timers.push(setTimeout(fn, REDUCED ? Math.min(ms, 400) : ms)); }
+function clearTimers(){ S.timers.forEach(clearTimeout); S.timers = []; }
+
+/* ---------- views / sidebar ---------- */
+var VIEW_IDS = {rider:'view-rider', auth:'authCard',
+                messages:'chatCard', assistant:'aiCard', payment:'payBox',
+                install:'view-install', connections:'view-connections',
+                savings:'view-savings', driveaway:'view-driveaway', luxury:'view-luxury', 'rider-agreement':'view-rider-agreement'};
+function showView(v){
+  if (!VIEW_IDS[v]) v = 'rider';
+  S.view = v;
+  Object.keys(VIEW_IDS).forEach(function(k){
+    var el = $(VIEW_IDS[k]); if (el) el.classList.toggle('hidden', k !== v);
+  });
+  ['rider','driver','admin'].forEach(function(k){
+    var t = $('tab-'+k); if (t) t.classList.toggle('on', k===v);
+  });
+  document.querySelectorAll('#sidebar .snav').forEach(function(b){ b.classList.toggle('on', b.dataset.nav===v); });
+  var map = $('mapCard'); if (map) map.classList.toggle('hidden', v !== 'rider');
+  var sec = $(VIEW_IDS[v]);
+  if (sec && HAS_GSAP && !REDUCED && window.gsap.fromTo)
+    gsap.fromTo(sec, {opacity:0, y:14}, {opacity:1, y:0, duration:.38, ease:'power2.out', clearProps:'all'});
+  if (v==='admin') renderAdmin();
+  if (v==='driver') renderDriver();
+  if (v==='need-car') renderNeedCar();
+  window.scrollTo(0, 0);
+}
+function toggleSidebar(open){
+  $('sidebar').classList.toggle('open', open);
+  $('scrim').classList.toggle('on', open);
+}
+
+/* ---------- members: sign up / sign in ---------- */
+function store(k, v){ try { if (v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch(e){ return null; } }
+function members(){ return store('omni_rider_members') || []; }
+function saveMembers(m){ store('omni_rider_members', m); }
+/* ---------- persistence: trips, awards, member records (device-local) ---------- */
+function persistState(){
+  store('omni_rider_trips', S.trips);
+  store('omni_rider_awards', S.awards);
+  store('omni_rider_promo', S.promoApplied || null);
+  store('omni_rider_drivejobs', S.driveJobs || []);
+}
+function restoreState(){
+  var t = store('omni_rider_trips');
+  if (t && t.length){ S.trips = t; S.requests = t.filter(function(x){ return x.status === 'Requested'; }); }
+  var a = store('omni_rider_awards');
+  if (a) S.awards = a;
+  var p = store('omni_rider_promo');
+  if (p) S.promoApplied = p;
+  var dj = store('omni_rider_drivejobs');
+  if (dj) S.driveJobs = dj;
+}
+/* The driver side and the admin console live in the separate Omni Rides Driver app. */
+function renderDriver(){}
+function renderAdmin(){}
+
+function hash(s){ var h=0; for (var i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))|0; } return 'h'+h; }
+
+function toggleJoin(){
+  S.joinMode = !S.joinMode;
+  $('joinExtra').classList.toggle('hidden', !S.joinMode);
+  $('authGo').textContent = S.joinMode ? 'Join Omni Rides' : 'Sign In';
+  $('authSwap').textContent = S.joinMode ? 'Already a member? Sign in' : 'New here? Join Omni Rides';
+  $('authMsg').textContent = '';
+}
+/* ---------- agreements: driver + rider (device-local records) ---------- */
+var pendingJoin = null;
+function agreementFor(kind){ try { return JSON.parse(localStorage.getItem(kind==='driver' ? 'omni_driver_agreement' : 'omni_rider_agreement')); } catch(e){ return null; } }
+function agreementAccepted(kind, name){ var a = agreementFor(kind); return !!(a && a.name && name && a.name.toLowerCase() === String(name).toLowerCase()); }
+function showAgreement(kind){
+  showView('rider-agreement');
+}
+function continueJoinChain(){
+  if (!pendingJoin) return true;
+  if (!agreementAccepted('rider', pendingJoin.name)){ showAgreement('rider'); return false; }
+  return true;
+}
+function acceptAgreement(kind){
+  var chk = $(kind==='driver' ? 'daCheck' : 'raCheck'), nm = $(kind==='driver' ? 'daName' : 'raName'), msg = $(kind==='driver' ? 'daMsg' : 'raMsg');
+  if (!chk.checked){ msg.textContent = 'Tick the acceptance box first.'; return; }
+  var name = nm.value.trim(); if (!name){ msg.textContent = 'Type your full name to accept.'; return; }
+  if (pendingJoin && name.toLowerCase() !== pendingJoin.name.toLowerCase()){ msg.textContent = 'Type the same name you are joining with: ' + pendingJoin.name + '.'; return; }
+  var rec = {name:name, when:new Date().toLocaleString()};
+  if (kind==='driver'){ rec.rate = S.platform; rec.incentive = S.incentive; }
+  try { localStorage.setItem(kind==='driver' ? 'omni_driver_agreement' : 'omni_rider_agreement', JSON.stringify(rec)); } catch(e){}
+  if (pendingJoin){
+    if (continueJoinChain()){ showView('auth'); $('authMsg').textContent = 'Agreement accepted on this device — press Join Omni Rides once more to finish creating your account.'; }
+  } else {
+    showView('auth'); $('authMsg').textContent = 'Agreement accepted on this device.';
+  }
+}
+function authSubmit(){
+  var name = $('auName').value.trim(), email = $('auEmail').value.trim().toLowerCase(), pass = $('auPass').value;
+  var list = members(), msg = $('authMsg');
+  if (S.joinMode){
+    if (!name || !email || !pass){ msg.textContent = 'Fill in your name, email, and a password — that is all joining takes.'; return; }
+    if (list.some(function(m){ return m.email===email; })){ msg.textContent = 'That email is already a member — sign in instead.'; return; }
+    pendingJoin = {name:name, email:email, pass:pass, role:'rider', country:($('auCountry') ? $('auCountry').value : ''), city:($('auCity') ? $('auCity').value.trim() : ''), natId:($('auNatId') ? $('auNatId').value.trim() : '')};
+    if (!continueJoinChain()) return;
+    var m = {id:'m'+Date.now(), name:pendingJoin.name, email:pendingJoin.email, pass:hash(pendingJoin.pass), role:'rider',
+             firstRideUsed:false, favorites:[], country:pendingJoin.country, city:pendingJoin.city, natId:pendingJoin.natId, riderAgreement:agreementFor('rider')};
+    pendingJoin = null;
+    list.push(m); saveMembers(list);
+    signInMember(m); msg.textContent = '';
+  } else {
+    var found = null;
+    list.forEach(function(m){ if (m.email===email && m.pass===hash(pass)) found = m; });
+    if (!found){ msg.textContent = 'No member matched that email and password — check them, or join Omni Rides.'; return; }
+    signInMember(found);
+  }
+}
+function signInMember(m){
+  S.me = m; store('omni_rider_me', m.id);
+  renderAuth();
+  if (typeof onRouteChange === 'function') onRouteChange();
+  renderRiderTrips();
+}
+function signOut(){
+  S.me = null; try { localStorage.removeItem('omni_rider_me'); } catch(e){}
+  renderAuth();
+  if (typeof onRouteChange === 'function') onRouteChange();
+}
+function renderAuth(){
+  var inNow = !!S.me;
+  $('authOut').classList.toggle('hidden', inNow);
+  $('authIn').classList.toggle('hidden', !inNow);
+  if (inNow){
+    $('meAvatar').textContent = initials(S.me.name);
+    $('meName').textContent = S.me.name;
+    $('meRole').textContent = S.me.role==='driver' ? 'Driver member' : S.me.role==='both' ? 'Member — rides & drives' : 'Rider member';
+  }
+}
+function requireMember(){
+  if (S.me) return true;
+  $('authMsg').textContent = 'Members only — join or sign in, then one tap does it.';
+  showView('auth');
+  return false;
+}
+
+/* ---------- administrator ---------- */
+
+/* ---------- map ---------- */
+var NS = 'http://www.w3.org/2000/svg';
+function renderPins(){
+  var g = $('pins'); g.innerHTML = '';
+  var pu = $('pickup').value, de = $('dest').value;
+  LOCS.forEach(function(L){
+    var c = document.createElementNS(NS,'circle');
+    c.setAttribute('cx', L.x); c.setAttribute('cy', L.y);
+    var isP = L.id===pu, isD = L.id===de;
+    c.setAttribute('r', isP||isD ? 10 : 6.5);
+    c.setAttribute('fill', isP ? '#f5c542' : isD ? '#39d5ff' : '#8fa0c4');
+    c.setAttribute('stroke', '#060a16'); c.setAttribute('stroke-width','2.5');
+    c.style.cursor = 'pointer';
+    c.addEventListener('click', function(){ pinTap(L.id); });
+    g.appendChild(c);
+    var t = document.createElementNS(NS,'text');
+    t.setAttribute('x', L.x); t.setAttribute('y', L.y - 15);
+    t.setAttribute('text-anchor','middle'); t.setAttribute('class','pinlbl');
+    t.textContent = L.name; t.style.cursor = 'pointer';
+    t.addEventListener('click', function(){ pinTap(L.id); });
+    g.appendChild(t);
+  });
+}
+function pinTap(id){
+  if (S.pinNext==='pickup'){ $('pickup').value = id; S.pinNext = 'dest'; }
+  else { $('dest').value = id; S.pinNext = 'pickup'; }
+  onRouteChange();
+}
+function routePathD(a, b){
+  var mx = (a.x + b.x)/2, my = Math.min(a.y, b.y) - 42;
+  return 'M'+a.x+','+a.y+' Q'+mx+','+my+' '+b.x+','+b.y;
+}
+function drawRoute(){
+  var a = loc($('pickup').value), b = loc($('dest').value);
+  var p = $('routePath');
+  if (a.id === b.id){ p.setAttribute('opacity','0'); $('hudRoute').textContent = '—'; }
+  else {
+    p.setAttribute('d', routePathD(a,b)); p.setAttribute('opacity','.95');
+    $('hudRoute').textContent = a.name + ' → ' + b.name;
+  }
+  if (typeof LM !== 'undefined' && LM && LM.active){ LM.paintPins(); LM.syncRoute(); }
+}
+var carTween = null;
+function moveCar(from, to, durMs, done){
+  if (typeof LM !== 'undefined' && LM && LM.active){ LM.moveCar(from, to, durMs, done); return; }
+  var p = $('routePath'), car = $('carMarker');
+  var a = loc(from), b = loc(to);
+  p.setAttribute('d', routePathD(a,b)); p.setAttribute('opacity','.95');
+  var len = p.getTotalLength(), obj = {t:0};
+  car.setAttribute('opacity','1');
+  function place(){
+    var pt = p.getPointAtLength(obj.t * len);
+    car.setAttribute('transform', 'translate('+pt.x+','+pt.y+')');
+  }
+  place();
+  if (carTween){ if (carTween.kill) carTween.kill(); carTween = null; }
+  if (HAS_GSAP && !REDUCED){
+    carTween = gsap.to(obj, {t:1, duration:durMs/1000, ease:'power1.inOut', onUpdate:place,
+      onComplete:function(){ carTween = null; if (done) done(); }});
+  } else {
+    var t0 = null;
+    function frame(ts){
+      if (!t0) t0 = ts;
+      obj.t = Math.min(1, (ts - t0) / durMs); place();
+      if (obj.t < 1) carTween = {raf: requestAnimationFrame(frame), kill:function(){ cancelAnimationFrame(this.raf); }};
+      else { carTween = null; if (done) done(); }
+    }
+    carTween = {raf: requestAnimationFrame(frame), kill:function(){ cancelAnimationFrame(this.raf); }};
+  }
+}
+function parkCar(){
+  $('carMarker').setAttribute('opacity','0');
+  if (carTween && carTween.kill){ carTween.kill(); carTween = null; }
+  if (typeof LM !== 'undefined' && LM) LM.parkCar();
+}
+
+/* ============================================================
+   LIVE MAP — the follow-along map. Surveyed head-to-head and chosen on follow
+   smoothness, street detail, Galaxy S9 performance, and license
+   cleanliness — the full comparison lives in OPEN-SOURCE-STACK.md:
+   · MapLibre GL JS 4.7.1 (BSD-3) — GPU vector rendering, native
+     bearing so the map turns heading-up with the car, smooth
+     camera work. The open-source fork in the Mapbox GL line.
+   · OpenFreeMap "liberty" style — open vector tiles built from
+     OpenStreetMap data (OpenMapTiles schema). No key, no account.
+   · OSRM (BSD-2) — open routing: the route is the real road path.
+   · Nominatim (ODbL data) — open address lookup, user-triggered
+     only, per its usage policy; the Omni Rides point list is the
+     fallback and always works.
+   The car is interpolated along the real route geometry while
+   the camera follows it heading-up. If WebGL, the library, or
+   the tiles can't run on a device, Omni Rides' built-in SVG map
+   takes over and the note under the map says so in plain words —
+   feature detection, nothing excluded.
+   ============================================================ */
+var LM = {
+  active:false, loaded:false, map:null, carMarker:null, meMarker:null,
+  pins:{}, routeKey:null, routeCache:{}, anim:null, watchId:null,
+  tileErrs:0, myPos:null
+};
+function lmLL(L){ return [L.lng, L.lat]; }
+function lmBearing(a, b){
+  var dLo = (b[0]-a[0])*Math.PI/180, la1 = a[1]*Math.PI/180, la2 = b[1]*Math.PI/180;
+  var y = Math.sin(dLo)*Math.cos(la2);
+  var x = Math.cos(la1)*Math.sin(la2) - Math.sin(la1)*Math.cos(la2)*Math.cos(dLo);
+  return (Math.atan2(y, x)*180/Math.PI + 360) % 360;
+}
+function lmHavM(a, b){
+  var R = 6371000, dLa = (b[1]-a[1])*Math.PI/180, dLo = (b[0]-a[0])*Math.PI/180;
+  var s = Math.sin(dLa/2)*Math.sin(dLa/2) +
+          Math.cos(a[1]*Math.PI/180)*Math.cos(b[1]*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return 2 * R * Math.asin(Math.sqrt(s));
+}
+function lmWebGL(){
+  try {
+    var c = document.createElement('canvas');
+    return !!(window.WebGLRenderingContext &&
+      (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch(e){ return false; }
+}
+function lmNote(t){ var n = $('mapNote'); if (n) n.textContent = t; }
+function lmFallback(why){
+  if (LM.loaded) return; /* a live map that already loaded is never yanked away */
+  LM.active = false;
+  var el = $('livemap'); if (el) el.classList.add('hidden');
+  var svg = $('citymap'); if (svg) svg.style.display = '';
+  lmNote('Live street map is off here (' + why + ') — Omni Rides\'s built-in map is on, and every ride works the same.');
+}
+LM.init = function(){
+  var el = $('livemap'); if (!el) return;
+  if (typeof window.maplibregl === 'undefined'){ lmFallback('the map library did not load'); return; }
+  if (!lmWebGL()){ lmFallback('this device has no WebGL'); return; }
+  try {
+    LM.map = new maplibregl.Map({
+      container: 'livemap',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: lmLL(loc('downtown')), zoom: 13,
+      attributionControl: {compact: true},
+      cooperativeGestures: true,
+      fadeDuration: 0
+    });
+  } catch(e){ lmFallback('the map could not start'); return; }
+  if (LM.map.setPixelRatio) LM.map.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  LM.map.addControl(new maplibregl.NavigationControl({showCompass: true}), 'top-right');
+  var giveUp = setTimeout(function(){ if (!LM.loaded) lmFallback('the street tiles did not answer'); }, 9000);
+  LM.map.on('error', function(e){
+    var m = (e && e.error && e.error.message) || '';
+    if (/tile|source|style|glyph|sprite/i.test(m)){
+      LM.tileErrs++;
+      if (LM.loaded && LM.tileErrs === 8)
+        lmNote('Live street tiles are having trouble on this connection — your route, your car, and your trip keep tracking regardless.');
+    }
+  });
+  LM.map.on('load', function(){
+    LM.loaded = true; LM.active = true; clearTimeout(giveUp);
+    el.classList.remove('hidden');
+    $('citymap').style.display = 'none';
+    if (LM.map.resize) LM.map.resize();
+    lmNote('Live street map is on — real Fort Valley streets (OpenStreetMap), your route drawn on real roads by OSRM. During a trip, the map follows your car, heading-up.');
+    LM.map.addSource('lm-route', {type:'geojson', data:{type:'Feature', geometry:{type:'LineString', coordinates:[]}}});
+    LM.map.addLayer({id:'lm-route-casing', type:'line', source:'lm-route',
+      layout:{'line-cap':'round', 'line-join':'round'},
+      paint:{'line-color':'#060a16', 'line-width':9, 'line-opacity':.55}});
+    LM.map.addLayer({id:'lm-route-line', type:'line', source:'lm-route',
+      layout:{'line-cap':'round', 'line-join':'round'},
+      paint:{'line-color':'#f5c542', 'line-width':5}});
+    LM.buildPins();
+    LM.syncRoute();
+    LM.map.on('click', function(ev){
+      var best = LOCS[0], bd = 1e18;
+      LOCS.forEach(function(L){
+        var d = lmHavM([ev.lngLat.lng, ev.lngLat.lat], lmLL(L));
+        if (d < bd){ bd = d; best = L; }
+      });
+      pinTap(best.id);
+    });
+    LM.startWatch();
+  });
+};
+LM.buildPins = function(){
+  if (!LM.map) return;
+  LOCS.forEach(function(L){
+    var wrap = document.createElement('div');
+    wrap.className = 'lm-pin';
+    var dot = document.createElement('div'); dot.className = 'dotp';
+    var lbl = document.createElement('div'); lbl.className = 'lbl'; lbl.textContent = L.name;
+    wrap.appendChild(dot); wrap.appendChild(lbl);
+    wrap.addEventListener('click', function(ev){ ev.stopPropagation(); pinTap(L.id); });
+    var mk = new maplibregl.Marker({element: wrap, anchor: 'center'}).setLngLat(lmLL(L)).addTo(LM.map);
+    LM.pins[L.id] = {marker: mk, dot: dot};
+  });
+  LM.paintPins();
+};
+LM.paintPins = function(){
+  if (!LM.active) return;
+  var pu = $('pickup').value, de = $('dest').value;
+  LOCS.forEach(function(L){
+    var p = LM.pins[L.id]; if (!p) return;
+    var on = (L.id === pu || L.id === de);
+    p.dot.style.background = L.id === pu ? '#f5c542' : L.id === de ? '#39d5ff' : '#8fa0c4';
+    p.dot.style.width = p.dot.style.height = on ? '22px' : '15px';
+  });
+};
+LM.osrm = function(a, b, cb){
+  var finished = false;
+  function done(r){ if (!finished){ finished = true; clearTimeout(to); cb(r); } }
+  var to = setTimeout(function(){ done(null); }, 6000);
+  if (!window.fetch){ done(null); return; }
+  var url = 'https://router.project-osrm.org/route/v1/driving/' +
+            a.lng + ',' + a.lat + ';' + b.lng + ',' + b.lat +
+            '?overview=full&geometries=geojson';
+  fetch(url).then(function(r){ return r.json(); }).then(function(j){
+    if (j && j.routes && j.routes[0] && j.routes[0].geometry)
+      done({coords: j.routes[0].geometry.coordinates, km: j.routes[0].distance / 1000, road: true});
+    else done(null);
+  }).catch(function(){ done(null); });
+};
+LM.getRoute = function(fromId, toId, cb){
+  var key = fromId + '>' + toId;
+  if (LM.routeCache[key]){ cb(LM.routeCache[key]); return; }
+  var a = loc(fromId), b = loc(toId);
+  LM.osrm(a, b, function(r){
+    var out = r || {coords: [lmLL(a), lmLL(b)], km: havKm(a, b) * 1.3, road: false};
+    LM.routeCache[key] = out;
+    cb(out);
+  });
+};
+LM.setLine = function(coords){
+  if (!LM.map || !LM.map.getSource('lm-route')) return;
+  LM.map.getSource('lm-route').setData({type:'Feature', geometry:{type:'LineString', coordinates: coords || []}});
+};
+LM.syncRoute = function(){
+  if (!LM.active || !LM.map) return;
+  var fromId = $('pickup').value, toId = $('dest').value, key = fromId + '>' + toId;
+  if (fromId === toId){ LM.routeKey = key; LM.setLine([]); return; }
+  if (LM.routeKey === key) return;
+  LM.routeKey = key;
+  LM.getRoute(fromId, toId, function(r){
+    if (LM.routeKey !== key) return; /* the selection moved on while routing */
+    LM.setLine(r.coords);
+    ROUTE_KM.key = key; ROUTE_KM.km = r.km;
+    onRouteChange(); /* refresh the fare with the real road distance */
+  });
+};
+LM.moveCar = function(fromId, toId, durMs, done){
+  LM.getRoute(fromId, toId, function(r){
+    LM.setLine(r.coords);
+    LM.runCar(r.coords, durMs, done);
+  });
+};
+LM.runCar = function(coords, durMs, done){
+  if (LM.anim) cancelAnimationFrame(LM.anim);
+  if (!coords || coords.length < 2){ if (done) done(); return; }
+  var cum = [0], total = 0, i;
+  for (i = 1; i < coords.length; i++){ total += lmHavM(coords[i-1], coords[i]); cum.push(total); }
+  var inner;
+  if (!LM.carMarker){
+    var el = document.createElement('div');
+    el.className = 'lm-car';
+    el.innerHTML = '<div class="lm-car-in"><svg width="17" height="17" viewBox="0 0 24 24"><path d="M12 2 L19 21 L12 16.6 L5 21 Z" fill="#06222e"/></svg></div>';
+    LM.carMarker = new maplibregl.Marker({element: el, anchor: 'center'}).setLngLat(coords[0]).addTo(LM.map);
+  } else {
+    LM.carMarker.setLngLat(coords[0]);
+  }
+  inner = LM.carMarker.getElement().querySelector('.lm-car-in');
+  function pointAt(d){
+    var j = 1;
+    while (j < cum.length - 1 && cum[j] < d) j++;
+    var seg = (cum[j] - cum[j-1]) || 1, f = (d - cum[j-1]) / seg;
+    var a = coords[j-1], b = coords[j];
+    return {pt: [a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f], brg: lmBearing(a, b)};
+  }
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  var first = pointAt(0);
+  LM.map.easeTo({center: first.pt, zoom: 15.5, bearing: REDUCED ? 0 : first.brg,
+                 pitch: REDUCED ? 0 : 40, duration: REDUCED ? 0 : 900});
+  var t0 = null;
+  function frame(ts){
+    if (!t0) t0 = ts;
+    var t = Math.min(1, (ts - t0) / durMs);
+    var cur = pointAt(ease(t) * total);
+    LM.carMarker.setLngLat(cur.pt);
+    if (inner) inner.style.transform = 'rotate(' + cur.brg + 'deg)';
+    LM.map.jumpTo({center: cur.pt, bearing: REDUCED ? 0 : cur.brg, pitch: REDUCED ? 0 : 40, zoom: 15.5});
+    if (t < 1) LM.anim = requestAnimationFrame(frame);
+    else { LM.anim = null; if (done) done(); }
+  }
+  LM.anim = requestAnimationFrame(frame);
+};
+LM.parkCar = function(){
+  if (LM.anim){ cancelAnimationFrame(LM.anim); LM.anim = null; }
+  if (LM.carMarker){ LM.carMarker.remove(); LM.carMarker = null; }
+  if (LM.active && LM.map) LM.map.easeTo({bearing: 0, pitch: 0, zoom: 13.5, duration: REDUCED ? 0 : 800});
+};
+LM.startWatch = function(){
+  if (!('geolocation' in navigator)) return;
+  if (navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({name: 'geolocation'}).then(function(st){
+      if (st.state === 'granted') LM.beginWatch();
+    }).catch(function(){});
+  }
+};
+LM.beginWatch = function(){
+  if (LM.watchId !== null || !('geolocation' in navigator) || !LM.map) return;
+  LM.watchId = navigator.geolocation.watchPosition(function(pos){
+    var ll = [pos.coords.longitude, pos.coords.latitude];
+    LM.myPos = ll;
+    if (!LM.active) return;
+    if (!LM.meMarker){
+      var el = document.createElement('div');
+      el.className = 'lm-me';
+      LM.meMarker = new maplibregl.Marker({element: el, anchor: 'center'}).setLngLat(ll).addTo(LM.map);
+    } else LM.meMarker.setLngLat(ll);
+  }, function(){}, {enableHighAccuracy: true, maximumAge: 10000, timeout: 20000});
+};
+
+/* ---------- Nominatim address lookup (open, user-triggered) ---------- */
+function searchAddress(){
+  var q = $('addrInp').value.trim(), msg = $('addrMsg');
+  if (!q){ msg.textContent = 'Type an address or a place name first.'; return; }
+  if (!window.fetch){ msg.textContent = 'This browser cannot reach the address lookup — the Omni Rides points in the lists always work.'; return; }
+  msg.textContent = 'Looking it up on OpenStreetMap (Nominatim)…';
+  var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1' +
+            '&viewbox=-84.10,32.70,-83.65,32.40&q=' + encodeURIComponent(q);
+  fetch(url).then(function(r){ return r.json(); }).then(function(res){
+    if (!res || !res.length){ msg.textContent = 'No match for that address — try a street and a town, or pick from the Omni Rides points.'; return; }
+    var hit = res[0], ll = [parseFloat(hit.lon), parseFloat(hit.lat)];
+    var best = LOCS[0], bd = 1e18;
+    LOCS.forEach(function(L){ var d = lmHavM(ll, lmLL(L)); if (d < bd){ bd = d; best = L; } });
+    var slot = S.pinNext;
+    pinTap(best.id);
+    if (typeof LM !== 'undefined' && LM && LM.active && LM.map)
+      LM.map.easeTo({center: ll, zoom: 15, duration: REDUCED ? 0 : 900});
+    msg.textContent = 'Found: ' + hit.display_name + ' — Omni Rides picks up at Omni Rides points, so your ' +
+      (slot === 'pickup' ? 'pickup' : 'destination') + ' is set to the nearest one: ' + best.name + '.';
+  }).catch(function(){
+    msg.textContent = 'The address lookup did not answer (network) — the Omni Rides points in the lists always work.';
+  });
+}
+
+/* ---------- real-world distance ---------- */
+function havKm(a, b){
+  var R = 6371, dLa = (b.lat-a.lat)*Math.PI/180, dLo = (b.lng-a.lng)*Math.PI/180;
+  var s = Math.sin(dLa/2)*Math.sin(dLa/2) +
+          Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return 2 * R * Math.asin(Math.sqrt(s));
+}
+var ROUTE_KM = {key:null, km:0};   /* filled by OSRM when the live map routes the selected pair */
+function routeKm(a, b){
+  if (ROUTE_KM.key === a.id + '>' + b.id && ROUTE_KM.km) return ROUTE_KM.km;
+  return havKm(a, b) * 1.3;        /* straight-line × road factor until the router answers */
+}
+
+/* ---------- fare ---------- */
+function riderFirstRide(){
+  if (!S.me || S.me.firstRideUsed) return false;
+  return !S.trips.some(function(t){ return t.rider === S.me.name && t.status === 'Paid'; });
+}
+function quote(){
+  var a = loc($('pickup').value), b = loc($('dest').value);
+  var km = routeKm(a, b);
+  var perKm = (a.id === 'airport' || b.id === 'airport') ? AIRPORT_PER_KM_BTC : PER_KM_BTC;   /* airport trips price as their own fare class */
+  var gross = (BASE_BTC + km * perKm) * CLASSES[S.cls].mult;
+  var discount = riderFirstRide() ? gross * 0.33 : 0;   /* 33% off the first ride */
+  var afterFirst = gross - discount;
+  var promoDisc = 0, promoCode = null;
+  if (S.promoApplied && S.promoApplied.pct > 0){ promoDisc = afterFirst * S.promoApplied.pct / 100; promoCode = S.promoApplied.code; }
+  var fare = afterFirst - promoDisc;
+  return {km: km, gross: gross, discount: discount, promoDisc: promoDisc, promoCode: promoCode, fare: fare};
+}
+function setClass(c){
+  S.cls = c;
+  document.querySelectorAll('#classes .cls').forEach(function(b){ b.classList.toggle('on', b.dataset.cls===c); });
+  onRouteChange();
+}
+function onRouteChange(){
+  var q = quote();
+  $('fareDist').textContent = q.km.toFixed(1) + ' km';
+  $('fareBtc').innerHTML = q.fare.toFixed(6) + ' <small>BTC &middot; ' + sats(q.fare) + '</small>';
+  $('fareBase').textContent = btc(q.gross);
+  var dr = $('fareDiscRow');
+  if (dr){ dr.classList.toggle('hidden', !(q.discount > 0)); if (q.discount > 0) $('fareDisc').textContent = '− ' + btc(q.discount); }
+  var pr = $('farePromoRow');
+  if (pr){ pr.classList.toggle('hidden', !(q.promoDisc > 0)); if (q.promoDisc > 0) $('farePromo').textContent = '− ' + btc(q.promoDisc); }
+  $('payAmt').textContent = btc(q.fare);
+  renderPins(); drawRoute();
+}
+</script>
+
+<script>
+/* ---------- rider flow ---------- */
+function setSteps(n){
+  document.querySelectorAll('#steps .step').forEach(function(el){
+    var s = +el.dataset.s;
+    el.classList.toggle('done', s < n);
+    el.classList.toggle('now', s === n);
+  });
+}
+function hud(t){ $('hudStatus').textContent = t; }
+
+/* ---------- smoker-friendly ---------- */
+function toggleSmokerPref(){
+  S.wantSmoker = !S.wantSmoker;
+  $('smokerSw').classList.toggle('on', S.wantSmoker);
+  $('smokerSw').setAttribute('aria-checked', S.wantSmoker ? 'true' : 'false');
+}
+/* ---------- 420-friendly (separate preference from smoker-friendly) ---------- */
+function toggle420Pref(){
+  S.want420 = !S.want420;
+  $('f420Sw').classList.toggle('on', S.want420);
+  $('f420Sw').setAttribute('aria-checked', S.want420 ? 'true' : 'false');
+}
+function driverById(id){ for (var i=0;i<S.drivers.length;i++) if (S.drivers[i].id===id) return S.drivers[i]; return null; }
+
+function requestRide(){
+  if (!requireMember()) return;
+  var from = $('pickup').value, to = $('dest').value;
+  if (from === to){ $('fareDist').textContent = 'Pick two different points'; return; }
+  if (S.current && S.current.status !== 'Paid' && S.current.status !== 'Cancelled') return;
+  var q = quote();
+  var trip = {id:'t'+Date.now(), from:from, to:to, cls:S.cls, fare:q.fare,
+              rider:S.me.name, driverId:null, status:'Requested', payAsset:null, rating:0,
+              wantSmoker:S.wantSmoker, want420:S.want420, wantFav:S.wantFav, promoCode:q.promoCode, promoDisc:q.promoDisc, day:new Date().toLocaleDateString(),
+              grossFare:q.gross, discount:q.discount, firstRide:q.discount > 0, pin:null, pinVerified:false};
+  S.trips.push(trip); S.requests.push(trip); S.current = trip;
+  $('reqBtn').disabled = true; $('reqBtn').textContent = 'Ride requested';
+  $('rideStatus').classList.remove('hidden'); $('payBox').classList.add('hidden'); $('payDone').classList.add('hidden');
+  $('rateBox').classList.add('hidden');
+  $('drvPinBox').classList.add('hidden'); $('sosBox').classList.add('hidden'); $('shareMsg').textContent = '';
+  $('drvPlate').textContent = '';
+  setSteps(0); hud('Requested');
+  $('drvName').textContent = 'Finding your driver…';
+  $('drvMeta').textContent = trip.want420
+    ? 'Omni Rides is matching you with a nearby 420-friendly driver.'
+    : trip.wantSmoker
+    ? 'Omni Rides is matching you with a nearby smoker-friendly driver.'
+    : 'Omni Rides is matching you with a nearby independent driver member.';
+  $('drvStars').textContent = ''; $('drvEta').textContent = '';
+  sysChat('Ride requested: ' + loc(from).name + ' → ' + loc(to).name + '.');
+  renderDriver(); renderRiderTrips();
+  later(function(){ matchTrip(trip); }, 2600);
+}
+function matchTrip(trip){
+  if (trip.status !== 'Requested') return;
+  if (trip.driverId) return; /* the driver member took it from the Driver side */
+  var a = loc(trip.from), best = null, bd = 1e9;
+  S.drivers.forEach(function(d){
+    if (d.online && d.status==='approved' && (!trip.wantSmoker || d.smoker) && (!trip.want420 || d.f420) && classMatch(trip, d)){
+      var dist = Math.hypot(d.x-a.x, d.y-a.y);
+      if (dist < bd){ bd = dist; best = d; }
+    }
+  });
+  if (!best){ later(function(){ matchTrip(trip); }, 3000); return; }
+  assignDriver(trip, best);
+}
+function classMatch(trip, d){
+  var c = trip.cls;
+  if (c === 'pet') return !!d.petFriendly;
+  if (c === 'suv') return d.vclass === 'suv';
+  if (c === 'premium') return d.vclass === 'premium';
+  if (c === 'smoker') return !!d.smoker;
+  if (c === 'smokefree') return !d.smoker;
+  if (c === 'f420') return !!d.f420;
+  return true;
+}
+function assignDriver(trip, drv){
+  trip.driverId = drv.id; trip.status = 'Matched';
+  if (!trip.pin) trip.pin = String(1000 + Math.floor(Math.random() * 9000));
+  removeRequest(trip);
+  if (S.current === trip){
+    setSteps(1); hud('Driver matched');
+    $('drvAvatar').textContent = initials(drv.name);
+    $('drvName').textContent = drv.name;
+    $('drvMeta').textContent = drv.car + ' · ' + drv.trips + ' trips' + (drv.smoker ? ' · Smoker-friendly car' : '') + (drv.f420 ? ' · 420-friendly car' : '');
+    $('drvStars').textContent = '★★★★★'.slice(0, Math.round(drv.rating)) + ' ' + drv.rating.toFixed(1);
+    $('drvPlate').innerHTML = drv.plate
+      ? 'Plate <b style="font-size:17px;letter-spacing:.06em">' + esc(drv.plate) + '</b> — check the plate before you get in'
+      : '';
+    $('drvPin').textContent = trip.pin;
+    $('drvPinBox').classList.remove('hidden');
+    $('drvEta').textContent = 'arriving';
+    pushChat('driver', drv.name, 'Hi, I\'m ' + drv.name.split(' ')[0] + ' — heading to your pickup now.');
+  }
+  if (drv.id === 'you'){ S.driverActive = trip; renderDriver(); }
+  later(function(){
+    if (trip.status !== 'Matched') return;
+    trip.status = 'En route'; if (S.current === trip){ setSteps(2); hud('Driver en route'); }
+    moveCar(currentXY(drv, trip), trip.from, 4200, function(){
+      if (trip.status !== 'En route') return;
+      trip.status = 'At pickup';
+      if (S.current === trip){ hud('Driver at pickup'); $('drvEta').textContent = 'at pickup'; }
+      if (drv.id === 'you'){
+        renderDriver();
+        if (S.current === trip) sysChat('Your driver is at the pickup — give them your trip PIN (' + trip.pin + ') to start the trip.');
+        return; /* the trip starts only when the driver member enters the rider's PIN */
+      }
+      later(function(){
+        if (trip.status !== 'At pickup') return;
+        trip.pinVerified = true; /* simulated fleet driver: the rider shares the PIN at the car, as the card explains */
+        startTripLeg(trip);
+      }, 1800);
+    });
+  }, 1400);
+}
+function currentXY(drv, trip){ return drv.id==='you' ? 'downtown' : nearestLocId(drv.x, drv.y); }
+function nearestLocId(x, y){
+  var best = LOCS[0], bd = 1e9;
+  LOCS.forEach(function(L){ var d = Math.hypot(L.x-x, L.y-y); if (d<bd){ bd=d; best=L; } });
+  return best.id;
+}
+function startTripLeg(trip){
+  var drv = driverById(trip.driverId);
+  trip.status = 'On trip';
+  if (S.current === trip){ setSteps(3); hud('On trip'); $('drvEta').textContent = 'on trip'; }
+  if (drv && drv.id === 'you') renderDriver();
+  moveCar(trip.from, trip.to, 7000, function(){
+    if (trip.status !== 'On trip') return;
+    trip.status = 'Arrived';
+    if (S.current === trip){
+      setSteps(4); hud('Arrived — pay your driver');
+      $('drvEta').textContent = 'arrived';
+      showPay(trip);
+    }
+    if (drv){ drv.trips++; }
+    renderDriver(); renderAdmin();
+  });
+}
+function removeRequest(trip){
+  S.requests = S.requests.filter(function(t){ return t !== trip; });
+  renderDriver();
+}
+function cancelRide(){
+  var trip = S.current; if (!trip) return;
+  clearTimers(); parkCar();
+  trip.status = 'Cancelled'; removeRequest(trip);
+  S.current = null;
+  $('rideStatus').classList.add('hidden'); $('payBox').classList.add('hidden');
+  $('drvPinBox').classList.add('hidden'); $('sosBox').classList.add('hidden');
+  $('reqBtn').disabled = false; $('reqBtn').textContent = 'Request Ride';
+  hud('Ready'); sysChat('Ride request cancelled.');
+  renderRiderTrips(); renderAdmin();
+}
+/* ---------- share my trip + SOS (rider safety, active-trip view) ---------- */
+function tripSummary(t){
+  var d = driverById(t.driverId);
+  return 'My Omni Rides trip — ' + loc(t.from).name + ' → ' + loc(t.to).name +
+    ' · Status: ' + t.status +
+    (d ? ' · Driver: ' + d.name + ' · Car: ' + d.car + (d.plate ? ' · Plate: ' + d.plate : '') : '') +
+    ' · Fare: ' + btc(t.fare);
+}
+function shareTrip(){
+  var t = S.current; if (!t) return;
+  var text = tripSummary(t), msg = $('shareMsg');
+  if (navigator.share){
+    navigator.share({title:'My Omni Rides trip', text:text}).then(function(){ msg.textContent = 'Trip shared.'; }).catch(function(){});
+  } else if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      msg.textContent = 'Trip summary copied — paste it to a trusted contact in any messenger.';
+    }, function(){ msg.textContent = text; });
+  } else { msg.textContent = text; }
+}
+function sosTrip(){
+  var box = $('sosBox'); if (!box) return;
+  var t = S.current;
+  if (!t){
+    box.classList.remove('hidden');
+    box.innerHTML = '<b style="color:var(--red)">SOS</b><div class="small mt">No active trip on this device. In an emergency, call <a href="tel:911" style="color:var(--red);font-weight:800">911</a>.</div>';
+    return;
+  }
+  var d = driverById(t.driverId);
+  var where = (typeof LM !== 'undefined' && LM && LM.myPos)
+    ? LM.myPos[1].toFixed(5) + ', ' + LM.myPos[0].toFixed(5)
+    : 'Not available on this device yet — tap "Use my location" on the booking card so your position is known.';
+  box.classList.remove('hidden');
+  box.innerHTML = '<b style="color:var(--red)">SOS — your trip details</b>' +
+    '<div class="kv mt"><span>Your location</span><b>' + where + '</b></div>' +
+    '<div class="kv"><span>Route</span><b>' + loc(t.from).name + ' → ' + loc(t.to).name + '</b></div>' +
+    (d ? '<div class="kv"><span>Driver</span><b>' + esc(d.name) + '</b></div>' +
+          '<div class="kv"><span>Car · Plate</span><b>' + esc(d.car) + (d.plate ? ' · ' + esc(d.plate) : '') + '</b></div>' : '') +
+    '<div class="row mt"><a class="btn sm" href="tel:911" style="background:linear-gradient(120deg,#e6455a,#c22e42);color:#fff;flex:1;text-decoration:none">Call 911</a></div>' +
+    '<div class="tiny mut mt">Omni Rides does not monitor SOS and no rescue service is dispatched from this button — it puts your location, your driver, and the plate in front of you fast. In an emergency, call 911.</div>';
+}
+function showPay(trip){
+  $('payBox').classList.remove('hidden');
+  $('payAmt').textContent = btc(trip.fare);
+  $('cancelBtn').classList.add('hidden');
+  var drv = driverById(trip.driverId);
+  var addr = (drv && drv.receiveAddr) ? drv.receiveAddr : '';
+  $('payAddr').value = addr;
+  $('payAddrNote').textContent = addr
+    ? 'Your driver ' + drv.name + ' has this public address on file — check it matches what they show you.'
+    : 'Your driver shares their public address with you — Omni Rides never invents one, and never touches keys.';
+  $('verifyMsg').textContent = '';
+  renderSlip(trip);
+  chainTip();
+  showView('payment');
+}
+function openWallet(){
+  var wl = $('walletLink');
+  if (wl && wl.dataset.uri) window.location.href = wl.dataset.uri;
+}
+function setPay(p){
+  S.pay = p;
+  document.querySelectorAll('.payopt').forEach(function(b){ b.classList.toggle('on', b.dataset.pay===p); });
+  if (S.current) renderSlip(S.current);
+}
+function assetLabel(){
+  var labels = {btc:'Bitcoin (BTC)', wealth:'WEALTHTICKET (Bitcoin credit)', perfect:'PERFECTCERTS (Bitcoin credit)', gold:'Alpine Gold gold-back'};
+  return labels[S.pay] || 'Bitcoin (BTC)';
+}
+function bip21(trip, addr){
+  return 'bitcoin:' + addr + '?amount=' + trip.fare.toFixed(8) +
+         '&label=' + encodeURIComponent('Omni Rides fare ' + trip.id);
+}
+function renderSlip(trip){
+  var el = $('qrCode'); if (!el || typeof qrcode === 'undefined') return;
+  var addr = $('payAddr') ? $('payAddr').value.trim() : '';
+  var payload, note;
+  if (S.pay === 'btc' && addr){
+    payload = bip21(trip, addr);               /* BIP21 payment URI — the open standard every Bitcoin wallet reads */
+    note = 'BIP21 payment request — scan it with any Bitcoin wallet.';
+  } else if (S.pay === 'btc'){
+    payload = 'OMNI RIDES FARE | Trip ' + trip.id + ' | ' + loc(trip.from).name + ' -> ' + loc(trip.to).name +
+              ' | ' + trip.fare.toFixed(6) + ' BTC | Add the driver address to make this a BIP21 code';
+    note = 'Add your driver\'s address in the field on this step and this becomes a BIP21 payment code.';
+  } else {
+    var alabels = {wealth:'WEALTHTICKET (Bitcoin credit)', perfect:'PERFECTCERTS (Bitcoin credit)', gold:'Alpine Gold gold-back'};
+    payload = 'OMNI RIDES FARE | Trip ' + trip.id + ' | ' + loc(trip.from).name + ' -> ' + loc(trip.to).name +
+              ' | ' + trip.fare.toFixed(6) + ' BTC value | Pay in ' + (alabels[S.pay] || 'Bitcoin') + ' to your driver\'s receive address for that asset';
+    note = 'Payment slip for ' + (alabels[S.pay] || 'Bitcoin') + ' — scan it with your wallet app to line up the payment.';
+  }
+  try {
+    var qr = qrcode(0, 'M'); qr.addData(payload); qr.make();
+    el.innerHTML = qr.createSvgTag({cellSize:4, margin:10, scalable:true});
+  } catch(e){ el.innerHTML = '<span style="color:#333;font-size:12px">Payment slip: ' + esc(payload) + '</span>'; }
+  var qrNote = el.parentElement.querySelector('.tiny');
+  if (qrNote) qrNote.innerHTML = note + '<br>Scan it with your wallet app to line up the payment.';
+  var wl = $('walletLink');
+  if (wl){
+    if (S.pay === 'btc' && addr){ wl.dataset.uri = bip21(trip, addr); wl.disabled = false; wl.style.opacity = '1'; }
+    else { delete wl.dataset.uri; wl.disabled = true; wl.style.opacity = '.45'; }
+  }
+}
+/* ---------- Esplora chain reads (open standard, public endpoint) ---------- */
+var ESPLORA = 'https://blockstream.info/api';
+function chainTip(){
+  if (!window.fetch) return;
+  fetch(ESPLORA + '/blocks/tip/height').then(function(r){ return r.text(); }).then(function(h){
+    if (/^\d+$/.test(h.trim())) $('verifyMsg').textContent = 'Connected to the Bitcoin blockchain — tip block ' + (+h).toLocaleString('en-US') + ' (Esplora).';
+  }).catch(function(){ /* offline: the read simply stays silent */ });
+}
+function verifyPayment(){
+  var trip = S.current; if (!trip) return;
+  var addr = $('payAddr').value.trim(), msg = $('verifyMsg');
+  if (!addr){ msg.textContent = 'Add your driver\'s Bitcoin address first — verification reads that address on the chain.'; return; }
+  if (!window.fetch){ msg.textContent = 'This browser cannot make the chain read — your wallet remains the source of truth.'; return; }
+  msg.textContent = 'Reading the blockchain for that address (Esplora)…';
+  fetch(ESPLORA + '/address/' + encodeURIComponent(addr) + '/txs').then(function(r){
+    if (!r.ok) throw new Error('bad address');
+    return r.json();
+  }).then(function(txs){
+    var need = Math.floor(trip.fare * 1e8 * 0.98), hit = null;
+    (txs || []).slice(0, 25).forEach(function(tx){
+      var got = 0;
+      (tx.vout || []).forEach(function(o){ if (o.scriptpubkey_address === addr) got += o.value; });
+      if (got >= need && !hit) hit = {txid: tx.txid, sats: got, confirmed: !!(tx.status && tx.status.confirmed)};
+    });
+    if (hit){
+      msg.innerHTML = 'Payment detected on the Bitcoin blockchain: ' + (hit.sats/1e8).toFixed(6) + ' BTC to your driver in tx ' +
+        esc(hit.txid.slice(0, 18)) + '… (' + (hit.confirmed ? 'confirmed' : 'in the mempool, awaiting confirmation') + ').';
+      trip.chainTx = hit.txid;
+    } else {
+      msg.textContent = 'No payment of this fare to that address shows on the chain yet. If you just sent it, give it a moment and verify again — the chain, not Omni Rides, is the record.';
+    }
+  }).catch(function(){
+    msg.textContent = 'The chain read did not come back (address may be malformed, or the network is unreachable). Your wallet remains the source of truth.';
+  });
+}
+function payNow(){
+  var trip = S.current; if (!trip || trip.status !== 'Arrived') return;
+  trip.status = 'Paid'; trip.payAsset = assetLabel();
+  if (trip.firstRide && S.me && !S.me.firstRideUsed){
+    S.me.firstRideUsed = true;   /* the 33% first-ride discount is spent only once the first ride is paid */
+    var ml = members();
+    ml.forEach(function(m){ if (m.id === S.me.id) m.firstRideUsed = true; });
+    saveMembers(ml);
+  }
+  trip.payAddr = $('payAddr').value.trim();
+  $('payDone').classList.remove('hidden'); $('payBtn').disabled = true;
+  $('rateBox').classList.remove('hidden');
+  hud('Paid — trip complete');
+  sysChat('Trip paid in ' + trip.payAsset + '. Receipt is in your trips.');
+  var drv = driverById(trip.driverId);
+  if (drv && drv.id === 'you') renderDriver();
+  renderRiderTrips(); renderAdmin();
+  later(function(){
+    $('reqBtn').disabled = false; $('reqBtn').textContent = 'Request Another Ride';
+    $('payBtn').disabled = false; $('cancelBtn').classList.remove('hidden');
+  }, 600);
+}
+function renderRiderTrips(){
+  var mine = S.trips.filter(function(t){ return t.rider === (S.me ? S.me.name : null); });
+  var h = '';
+  if (mine.length){
+    h = '<h3>Your trips</h3>';
+    mine.slice().reverse().forEach(function(t){
+      var d = driverById(t.driverId);
+      h += '<div class="kv"><span>' + loc(t.from).name + ' → ' + loc(t.to).name + (d ? ' · ' + esc(d.name) : '') + (t.wantSmoker ? ' · Smoker-friendly' : '') + (t.want420 ? ' · 420-friendly' : '') + (t.firstRide ? ' · First ride −33%' : '') + (t.promoCode ? ' · Promo ' + esc(t.promoCode) : '') + '</span><b>' +
+           btc(t.fare) + ' · ' + t.status + '</b></div>';
+      if (t.rating) h += '<div class="kv"><span class="mut">Your rating</span><b>' + '★★★★★'.slice(0, t.rating) + (t.ratingComment ? ' · &ldquo;' + esc(t.ratingComment) + '&rdquo;' : '') + '</b></div>';
+      if (t.riderRating) h += '<div class="kv"><span class="mut">Driver rated you</span><b>' + '★★★★★'.slice(0, t.riderRating) + (t.riderComment ? ' · &ldquo;' + esc(t.riderComment) + '&rdquo;' : '') + '</b></div>';
+    });
+  }
+  $('riderTrips').innerHTML = h;
+  renderMyAwards();
+  renderSavings();
+  persistState();
+}
+function renderMyAwards(){
+  var box = $('riderAwards'); if (!box) return;
+  if (!S.me){ box.innerHTML = ''; return; }
+  var mine = S.awards.filter(function(a){ return a.memberId === S.me.id || a.driverId === S.me.id; });
+  if (!mine.length){
+    box.innerHTML = '<h3>My awards</h3><p class="small mut">No award credits yet. Awards from the Omni Rides Incentives &amp; Awards fund land here — credits you can spend inside the family: a Sleep Over room, an Excalibur Line ticket, Clear Magic Mall goods, Omni Rides rides. Your offers and promo codes live on the Savings page.</p>';
+    return;
+  }
+  var h = '<h3>My awards</h3>', tot = 0;
+  mine.slice().reverse().forEach(function(a){
+    tot += a.amount;
+    h += '<div class="kv"><span>' + esc(a.note || 'Award') + ' · ' + esc(a.when || '') + '</span><b style="color:var(--grn)">' + btc(a.amount) + '</b></div>';
+  });
+  h += '<div class="kv"><span><b style="color:var(--txt)">Your awards total</b></span><b>' + btc(tot) + '</b></div>';
+  box.innerHTML = h;
+}
+
+/* ---------- ratings ---------- */
+(function(){
+  var sp = $('starPick'); if (!sp) return;
+  sp.addEventListener('click', function(e){
+    var v = +((e.target && e.target.dataset) ? e.target.dataset.v : 0);
+    if (!v || !S.current) return;
+    var drv = driverById(S.current.driverId); if (!drv) return;
+    drv.rating = Math.round(((drv.rating * 20) + v) / 21 * 10) / 10;
+    S.current.rating = v;
+    var rc = $('rateComment'); S.current.ratingComment = rc ? rc.value.trim() : '';
+    sp.querySelectorAll('span').forEach(function(s){ s.classList.toggle('on', +s.dataset.v <= v); });
+    $('rateMsg').textContent = 'Thank you — ' + v + ' stars recorded for ' + drv.name + '.';
+    renderRiderTrips();
+  });
+})();
+
+/* ---------- driver side ---------- */
+function youDriver(){ return driverById('you'); }
+
+/* ---------- need a car: driver interest flag ---------- */
+
+/* ---------- car program: vehicle share out of the driver's rides ---------- */
+
+/* ---------- admin ---------- */
+
+/* ---------- messaging (HIIYAH-style member chat) ---------- */
+var thread = 'trip';
+function setThread(t){
+  thread = t;
+  $('chatTabTrip').classList.toggle('on', t==='trip');
+  $('chatTabSupport').classList.toggle('on', t==='support');
+  renderChat();
+}
+function pushChat(from, name, text){
+  S.chat.push({from:from, name:name, text:text});
+  if (thread === 'trip') renderChat();
+}
+function sysChat(text){ pushChat('sys', '', text); }
+function renderChat(){
+  var log = $('chatLog'), quick = $('quickRow');
+  log.innerHTML = '';
+  if (thread === 'support'){
+    if (!S.support.length) log.innerHTML = '<div class="msg sys">No support messages yet — write below and the Administrator sees it.</div>';
+    S.support.forEach(function(m){
+      var div = document.createElement('div');
+      div.className = 'msg ' + (m.from === 'admin' ? 'them' : 'me');
+      div.innerHTML = '<small>' + (m.from==='admin' ? 'Omni Rides Administrator' : esc(m.name || 'You')) + '</small>' + esc(m.text);
+      log.appendChild(div);
+    });
+    quick.innerHTML = '';
+  } else {
+    if (!S.chat.length) log.innerHTML = '<div class="msg sys">Your trip chat opens here the moment a ride is matched.</div>';
+    S.chat.forEach(function(m){
+      var div = document.createElement('div');
+      if (m.from === 'sys'){ div.className = 'msg sys'; div.textContent = m.text; }
+      else {
+        var mine = (S.view === 'driver' && S.driverActive) ? m.from === 'driver' : m.from === 'rider';
+        div.className = 'msg ' + (mine ? 'me' : 'them');
+        div.innerHTML = '<small>' + esc(m.name || (m.from==='driver' ? 'Driver' : 'You')) + '</small>' + esc(m.text);
+      }
+      log.appendChild(div);
+    });
+    quick.innerHTML = '';
+    ['I\'m at the pickup', 'Running 2 minutes late', 'Thank you!', 'See you soon'].forEach(function(q){
+      var b = document.createElement('button'); b.textContent = q;
+      b.addEventListener('click', function(){ $('chatInp').value = q; sendChat(); });
+      quick.appendChild(b);
+    });
+  }
+  log.scrollTop = log.scrollHeight;
+}
+function sendChat(){
+  var v = $('chatInp').value.trim(); if (!v) return;
+  $('chatInp').value = '';
+  if (thread === 'support'){
+    if (!requireMember()) return;
+    S.support.push({from:'member', name:S.me.name, text:v});
+    renderChat(); if (S.adminIn) renderSupport();
+    later(function(){
+      S.support.push({from:'admin', name:'Administrator', text:'Got it — the Administrator has your message.'});
+      if (thread === 'support') renderChat(); if (S.adminIn) renderSupport();
+    }, 1600);
+    return;
+  }
+  var asDriver = (S.view === 'driver' && !!S.driverActive);
+  var trip = S.current || S.driverActive;
+  pushChat(asDriver ? 'driver' : 'rider', S.me ? S.me.name : 'You', v);
+  if (trip && trip.driverId && !asDriver){
+    var drv = driverById(trip.driverId);
+    later(function(){ pushChat('driver', drv ? drv.name : 'Driver', 'Got it — see you at the pickup.'); }, 1800);
+  }
+}
+
+/* ---------- geolocation ---------- */
+function useMyLocation(){
+  var msg = $('geoMsg');
+  if (!('geolocation' in navigator)){ msg.textContent = 'This device has no location service — pick your point on the map instead.'; return; }
+  msg.textContent = 'Finding you…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    /* project onto the Omni Rides city grid around Fort Valley, Georgia */
+    var x = (pos.coords.longitude + 83.95) / 0.6 * 800;
+    var y = (32.91 - pos.coords.latitude) / 0.6 * 560;
+    x = Math.max(0, Math.min(800, x)); y = Math.max(0, Math.min(560, y));
+    var id = nearestLocId(x, y);
+    $('pickup').value = id; S.pinNext = 'dest'; onRouteChange();
+    msg.textContent = 'Pickup set to your nearest Omni Rides point: ' + loc(id).name + '.';
+    /* live map: start the follow-along position watch, center on you,
+       and read your street address back from Nominatim (open data) */
+    if (typeof LM !== 'undefined' && LM){
+      LM.beginWatch();
+      if (LM.active && LM.map)
+        LM.map.easeTo({center: [pos.coords.longitude, pos.coords.latitude], zoom: 15, duration: REDUCED ? 0 : 900});
+      if (window.fetch){
+        fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + pos.coords.latitude + '&lon=' + pos.coords.longitude)
+          .then(function(r){ return r.json(); }).then(function(j){
+            if (j && j.display_name)
+              msg.textContent = 'You are near ' + j.display_name + ' — pickup set to your nearest Omni Rides point: ' + loc(id).name + '.';
+          }).catch(function(){});
+      }
+    }
+  }, function(){
+    msg.textContent = 'Location is off for Omni Rides — pick your pickup on the map instead.';
+  }, {timeout: 8000, maximumAge: 60000});
+}
+
+/* ---------- init ---------- */
+
+
+/* ============================================================
+   RIDER FEATURES — savings, promo codes, favorites, two-way
+   ratings with comments, driveaway job posting.
+   ============================================================ */
+var PROMOS = [
+  {code:'WELCOME10', pct:10, active:true, blurb:'10% off a fare — the standing welcome coupon.'}
+];
+function activePromos(){ return PROMOS.filter(function(p){ return p.active; }); }
+function applyPromo(inputId){
+  var inp = $(inputId), msg = $(inputId === 'promoInp2' ? 'promoMsg2' : 'promoMsg');
+  if (!inp) return;
+  var code = inp.value.trim().toUpperCase();
+  var hit = null;
+  PROMOS.forEach(function(p){ if (p.active && p.code === code) hit = p; });
+  if (!hit){
+    S.promoApplied = null;
+    if (msg) msg.textContent = code ? 'That code is not an active Omni Rides promo.' : '';
+    onRouteChange(); persistState();
+    return;
+  }
+  S.promoApplied = {code:hit.code, pct:hit.pct};
+  if (msg) msg.textContent = 'Promo applied: ' + hit.code + ' — ' + hit.pct + '% off your fare.';
+  onRouteChange(); renderSavings(); persistState();
+}
+function clearPromo(){
+  S.promoApplied = null;
+  var m1 = $('promoMsg'); if (m1) m1.textContent = '';
+  var m2 = $('promoMsg2'); if (m2) m2.textContent = '';
+  onRouteChange(); renderSavings(); persistState();
+}
+function myFavorites(){
+  if (!S.me) return [];
+  if (!S.me.favorites) S.me.favorites = [];
+  return S.me.favorites;
+}
+function isFavorite(driverId){ return myFavorites().indexOf(driverId) >= 0; }
+function toggleFavorite(driverId){
+  if (!S.me){ showView('auth'); return; }
+  var favs = myFavorites(), i = favs.indexOf(driverId);
+  if (i >= 0) favs.splice(i, 1); else favs.push(driverId);
+  var list = members();
+  list.forEach(function(m){ if (m.id === S.me.id) m.favorites = favs; });
+  saveMembers(list);
+  renderFavorites(); renderFavButton();
+}
+function renderFavButton(){
+  var btn = $('favBtn'); if (!btn) return;
+  var t = S.current, d = t && t.driverId ? driverById(t.driverId) : null;
+  if (!d){ btn.classList.add('hidden'); return; }
+  btn.classList.remove('hidden');
+  var on = isFavorite(d.id);
+  btn.textContent = on ? '★ ' + d.name.split(' ')[0] + ' is a favorite' : '☆ Mark ' + d.name.split(' ')[0] + ' as a favorite';
+  btn.onclick = function(){ toggleFavorite(d.id); };
+}
+function toggleFavPref(){
+  S.wantFav = !S.wantFav;
+  var sw = $('favSw');
+  if (sw){ sw.classList.toggle('on', S.wantFav); sw.setAttribute('aria-checked', S.wantFav ? 'true' : 'false'); }
+}
+function renderFavorites(){
+  var box = $('favList'); if (!box) return;
+  var favs = myFavorites().map(driverById).filter(Boolean);
+  if (!favs.length){
+    box.innerHTML = '<p class="small mut">No favorites yet. After a trip, tap the star on your driver\'s card and they land here — then ask for a favorite when you book and Omni Rides tries them first.</p>';
+    return;
+  }
+  var h = '';
+  favs.forEach(function(d){
+    h += '<div class="kv"><span><b>' + esc(d.name) + '</b> · ' + esc(d.car) + (d.smoker ? ' · Smoker-friendly' : '') + (d.f420 ? ' · 420-friendly' : '') + '</span><b>★ ' + d.rating.toFixed(1) + '</b></div>';
+  });
+  box.innerHTML = h;
+}
+function renderSavings(){
+  var fr = $('firstRideState');
+  if (fr) fr.textContent = !S.me ? 'Sign in and it is waiting on your first ride.' : (riderFirstRide() ? 'Yours is still unused — it applies to your next ride automatically.' : 'You have used yours — it lands once, on the first ride.');
+  var cl = $('couponList');
+  if (cl){
+    var h = '<h3>Coupons on right now</h3>';
+    activePromos().forEach(function(p){
+      h += '<div class="kv"><span><b style="color:var(--gold2)">' + esc(p.code) + '</b> · ' + esc(p.blurb) + '</span><b>' + p.pct + '% off</b></div>';
+    });
+    if (S.promoApplied) h += '<div class="kv"><span>Applied to your next fare</span><b style="color:var(--grn)">' + esc(S.promoApplied.code) + ' <button class="footlink" onclick="clearPromo()">remove</button></b></div>';
+    cl.innerHTML = h;
+  }
+  var paid = S.trips.filter(function(t){ return t.rider === (S.me ? S.me.name : null) && t.status === 'Paid'; });
+  var saved = paid.reduce(function(s,t){ return s + (t.discount || 0) + (t.promoDisc || 0); }, 0);
+  var st = $('saveTotal'); if (st) st.textContent = btc(saved);
+  var mine = S.me ? S.awards.filter(function(a){ return a.memberId === S.me.id || a.driverId === S.me.id; }) : [];
+  var tot = mine.reduce(function(s,a){ return s + a.amount; }, 0);
+  var sa = $('saveAwards'); if (sa) sa.textContent = btc(tot);
+  var sl = $('saveAwardsList');
+  if (sl){
+    if (!mine.length) sl.innerHTML = '<p class="small mut">No award credits yet — yours will land here the moment one is granted.</p>';
+    else {
+      var h2 = '';
+      mine.slice().reverse().forEach(function(a){ h2 += '<div class="kv"><span>' + esc(a.note || 'Award') + ' · ' + esc(a.when || '') + '</span><b style="color:var(--grn)">' + btc(a.amount) + '</b></div>'; });
+      sl.innerHTML = h2;
+    }
+  }
+  renderFavorites();
+}
+/* driveaway — customer posts a car-move job to Omni Rides */
+var DRIVE_PER_MILE_BTC = 0.000012;   /* customer estimate rate for driveaway, per mile */
+function driveQuote(){
+  var miles = parseFloat(($('daMiles') ? $('daMiles').value : '').replace(/[^\d.]/g, ''));
+  var el = $('daPrice'); if (!el) return 0;
+  if (!miles || miles <= 0){ el.textContent = '—'; return 0; }
+  var price = miles * DRIVE_PER_MILE_BTC;
+  el.textContent = btc(price);
+  return price;
+}
+function postDriveaway(){
+  var msg = $('daMsg'); if (!msg) return;
+  if (!requireMember()) return;
+  var vehicle = $('daVehicle').value.trim(), from = $('daFrom').value.trim(), to = $('daTo').value.trim(),
+      when = $('daWhen').value, miles = parseFloat(($('daMiles').value || '').replace(/[^\d.]/g, ''));
+  if (!vehicle || !from || !to){ msg.textContent = 'Add the vehicle, the pickup city and state, and the delivery city and state.'; return; }
+  if (!miles || miles <= 0){ msg.textContent = 'Add your best estimate of the trip distance in miles so the price can be figured.'; return; }
+  var job = {id:'dj'+Date.now(), vehicle:vehicle, from:from, to:to, when:when || 'Flexible', miles:miles,
+             price:miles * DRIVE_PER_MILE_BTC, customer:S.me.name, status:'Posted — waiting for a driveaway driver'};
+  if (!S.driveJobs) S.driveJobs = [];
+  S.driveJobs.push(job);
+  persistState(); renderDriveJobs();
+  msg.textContent = 'Job posted to Omni Rides. When a driveaway driver claims it, its status updates here.';
+}
+function renderDriveJobs(){
+  var box = $('daMyJobs'); if (!box) return;
+  var mine = (S.driveJobs || []).filter(function(j){ return j.customer === (S.me ? S.me.name : null); });
+  if (!mine.length){ box.innerHTML = ''; return; }
+  var h = '<h3>Your driveaway jobs</h3>';
+  mine.slice().reverse().forEach(function(j){
+    h += '<div class="kv"><span>' + esc(j.vehicle) + ' · ' + esc(j.from) + ' → ' + esc(j.to) + ' · ' + esc(j.when) + '</span><b>' + btc(j.price) + ' · ' + esc(j.status) + '</b></div>';
+  });
+  box.innerHTML = h;
+}
+(function wrapRider(){
+  var _assign = assignDriver;
+  assignDriver = function(trip, drv){ _assign(trip, drv); renderFavButton(); };
+  var _match = matchTrip;
+  matchTrip = function(trip){
+    if (trip.status !== 'Requested' || trip.driverId) return;
+    if (trip.wantFav){
+      var favs = myFavorites();
+      var a = loc(trip.from), best = null, bd = 1e9;
+      S.drivers.forEach(function(d){
+        if (favs.indexOf(d.id) >= 0 && d.online && d.status === 'approved' && (!trip.wantSmoker || d.smoker) && (!trip.want420 || d.f420)){
+          var dist = Math.hypot(d.x - a.x, d.y - a.y);
+          if (dist < bd){ bd = dist; best = d; }
+        }
+      });
+      if (best){ assignDriver(trip, best); return; }
+    }
+    _match(trip);
+  };
+})();
+(function init(){
+  var pu = $('pickup'), de = $('dest');
+  LOCS.forEach(function(L){
+    pu.add(new Option(L.name, L.id)); de.add(new Option(L.name, L.id));
+  });
+  pu.value = 'downtown'; de.value = 'airport';
+  restoreState();
+  var savedId = store('omni_rider_me');
+  if (savedId){ var m = members().filter(function(x){ return x.id === savedId; })[0]; if (m) signInMember(m); }
+  if (S.me){
+    var cur = S.trips.filter(function(x){ return x.rider===S.me.name && ['Requested','Matched','En route','At pickup','On trip','Arrived'].indexOf(x.status)>=0; })[0];
+    if (cur) S.current = cur;
+  }
+  if (!('geolocation' in navigator)) $('geoBtn').style.display = 'none';
+  onRouteChange(); renderAuth(); renderChat(); renderRiderTrips(); renderSavings(); renderDriveJobs(); hud('Ready');
+  showView('rider');
+  window.addEventListener('scroll', function(){
+    var bt = $('backTop'); if (bt) bt.classList.toggle('hidden', window.scrollY < 400);
+  }, {passive:true});
+  window.addEventListener('beforeunload', persistState);
+  if (typeof LM !== 'undefined' && LM) LM.init();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    try { navigator.serviceWorker.register('sw.js'); } catch(e){}
+  }
+  if (HAS_GSAP && !REDUCED && window.gsap.fromTo)
+    gsap.fromTo('main .card', {opacity:0, y:16}, {opacity:1, y:0, duration:.5, stagger:.07, ease:'power2.out', clearProps:'all'});
+})();
+
+/* ============================================================
+   LUXURY LANE — limo styles + private jet charters.
+   Customer pays Omni Rides in Bitcoin; Omni Rides arranges it
+   with the partner. Jet totals are built from the partner
+   price with Omni-Present's charge on top — the customer sees
+   one total, never a breakdown.
+   ============================================================ */
+var LIMO_STYLES = {
+  sedan:{label:'Luxury sedan limo', price:0.0016},
+  stretch:{label:'Stretch limo', price:0.0026},
+  suvlimo:{label:'SUV limo', price:0.0021}
+};
+var JET_PARTNER = {light:0.153, mid:0.272, heavy:0.4675};   /* partner prices; customer total = partner / 0.85 */
+function jetTotal(size){ var p = JET_PARTNER[size] || JET_PARTNER.mid; return p / 0.85; }
+S.luxBook = store('omni_rider_luxbook') || [];
+S.luxQuoteState = {};
+function luxSave(){ store('omni_rider_luxbook', S.luxBook); }
+function luxQuote(kind){
+  if (kind === 'limo'){
+    var st = LIMO_STYLES[$('lxStyle').value] || LIMO_STYLES.sedan;
+    var from = $('lxFrom').value.trim(), to = $('lxTo').value.trim();
+    var msg = $('lxMsg');
+    if (!from || !to){ msg.textContent = 'Add where the limousine picks you up and where it takes you.'; return; }
+    S.luxQuoteState.limo = {style:st.label, from:from, to:to, when:$('lxWhen').value, pax:$('lxPax').value.trim(), total:st.price};
+    $('lxQuoteStyle').textContent = st.label + ' · ' + from + ' → ' + to;
+    $('lxQuoteAmt').textContent = btc(st.price);
+    $('lxQuoteBox').classList.remove('hidden');
+    $('lxPayBtn').classList.remove('hidden');
+    msg.textContent = 'Your quote is ready. Pay Omni Rides and we arrange your limousine with our partner — you never pay the partner directly.';
+  } else {
+    var size = $('jtSize').value;
+    var jfrom = $('jtFrom').value.trim(), jto = $('jtTo').value.trim();
+    var jmsg = $('jtMsg');
+    if (!jfrom || !jto){ jmsg.textContent = 'Add where in the world you are leaving from, and your U.S. destination.'; return; }
+    var jwhen = $('jtWhen').value;
+    if (!jwhen){ jmsg.textContent = 'Add your departure date — private charters are booked at least 72 hours (3 days) ahead.'; return; }
+    var jrush = (new Date(jwhen + 'T12:00:00').getTime() - Date.now()) < 72 * 3600 * 1000;
+    var total = jetTotal(size);
+    S.luxQuoteState.jet = {size:size, from:jfrom, to:jto, when:jwhen, pax:$('jtPax').value.trim(), total:total, rush:jrush};
+    $('jtQuoteRoute').textContent = jfrom + ' → ' + jto + ' · ' + size + ' jet';
+    $('jtQuoteAmt').textContent = btc(total);
+    $('jtQuoteBox').classList.remove('hidden');
+    $('jtPayBtn').classList.remove('hidden');
+    jmsg.textContent = 'Your charter quote is ready — one total, paid to Omni Rides. We arrange the flight with our charter partner; a licensed operator flies it.' + (S.luxQuoteState.jet.rush ? ' This departure is inside 72 hours, so it goes in as a rush request — standard requests need 72 hours, and the Administrator must approve the exception before it is confirmed.' : '');
+  }
+}
+function luxPay(kind){
+  if (!requireMember()) return;
+  var q = S.luxQuoteState[kind];
+  if (!q) return;
+  var booking = {id:'lx'+Date.now(), kind:kind, detail:q, total:q.total, customer:S.me.name,
+                 when:new Date().toLocaleDateString(), status:'Paid — Omni Rides is arranging your booking'};
+  if (kind === 'jet'){ booking.partner = q.total * 0.85; booking.kept = q.total * 0.15; }
+  else { booking.partner = q.total * 0.89; booking.platform = q.total * 0.10; booking.fund = q.total * 0.01; }
+  if (kind === 'jet' && q.rush){ booking.rush = true; booking.status = 'Rush — awaiting Administrator approval (inside 72 hours)'; }
+  S.luxBook.push(booking); luxSave();
+  var msg = $(kind === 'jet' ? 'jtMsg' : 'lxMsg');
+  msg.textContent = 'Paid to Omni Rides in Bitcoin — thank you. Omni Rides is arranging your ' + (kind === 'jet' ? 'charter' : 'limousine') + ' with our partner now and will confirm it to you. You never pay the partner directly.';
+  sysChat('Luxury booking paid: ' + (kind === 'jet' ? 'private jet charter' : q.style || 'limousine') + ' — Omni Rides is arranging it.');
+}
+function riderCountryChange(){
+  var hint = $('auIdHint'); if (!hint) return;
+  var c = $('auCountry') ? $('auCountry').value : '';
+  hint.textContent = c === 'United States'
+    ? 'United States: a driver\'s license or state ID number works — a Social Security number is never required here.'
+    : (c ? c + ': enter your national ID or your country\'s ID number — whatever your country issues.' : 'Pick your country and this adapts: your country\'s own ID type.');
+}
+/* class ladder wiring: limo/jet go to the luxury lane, not regular matching */
+(function wrapLux(){
+  var _sc = setClass;
+  setClass = function(c){
+    _sc(c);
+    if (c === 'limo' || c === 'jet'){ showView('luxury'); }
+  };
+  var _rr = requestRide;
+  requestRide = function(){
+    if (S.cls === 'limo' || S.cls === 'jet'){ showView('luxury'); return; }
+    _rr();
+  };
+  var _orc = onRouteChange;
+  onRouteChange = function(){
+    _orc();
+    if (S.cls === 'limo' || S.cls === 'jet'){
+      var fb = $('fareBtc'); if (fb) fb.innerHTML = 'Request &amp; quote <small>in the Luxury Lane</small>';
+    }
+  };
+})();
+</script>
+<script>
+/* ============================================================
+   OMNI RIDES ASSISTANT — open-source AI layer.
+   Two free engines, no paid API, no key:
+   1) A built-in conversational engine (Omni Rides' own code) that
+      understands ride language and works the app directly —
+      runs everywhere, offline, on any phone.
+   2) An optional open model (Qwen2.5 via WebLLM, Apache-2.0)
+      that downloads once and runs in the browser on devices
+      with WebGPU. If it can't run, engine 1 keeps answering.
+   ============================================================ */
+var aiModel = {ready:false, engine:null, loading:false};
+var AI_ALIAS = [
+  ['airport','airport'], ['sky hub','skyhub'], ['skyhub','skyhub'], ['downtown','downtown'],
+  ['academy','academy'], ['factory','factory'], ['riverside','riverside'],
+  ['north hills','nhills'], ['old town','oldtown'], ['university','univ'], ['college','univ'],
+  ['market','market']
+];
+function aiFindLocs(text){
+  var found = [];
+  AI_ALIAS.forEach(function(pair){
+    var i = text.indexOf(pair[0]);
+    if (i >= 0) found.push({id: pair[1], at: i});
+  });
+  found.sort(function(a,b){ return a.at - b.at; });
+  var seen = {}, out = [];
+  found.forEach(function(f){ if (!seen[f.id]){ seen[f.id] = 1; out.push(f.id); } });
+  return out;
+}
+function aiSay(text){
+  var log = $('aiLog');
+  var d = document.createElement('div');
+  d.className = 'msg them'; d.innerHTML = '<small>Omni Rides Assistant</small>' + esc(text);
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function aiMe(text){
+  var log = $('aiLog');
+  var d = document.createElement('div');
+  d.className = 'msg me'; d.textContent = text;
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function aiQuoteLine(fromId, toId){
+  var a = loc(fromId), b = loc(toId);
+  var km = routeKm(a, b);
+  var fare = (BASE_BTC + km * PER_KM_BTC) * CLASSES[S.cls].mult;
+  return km.toFixed(1) + ' km · ' + fare.toFixed(6) + ' BTC (' + sats(fare) + ')';
+}
+function askAI(){
+  var inp = $('aiInp'), raw = inp.value.trim();
+  if (!raw) return;
+  inp.value = '';
+  aiMe(raw);
+  var text = ' ' + raw.toLowerCase() + ' ';
+  var locs = aiFindLocs(text);
+  var wantsRide = /(take me|book|ride to|go to|get to|need a ride|drive me|pick me up)/.test(text);
+  var asksPrice = /(how much|cost|fare|price|charge)/.test(text);
+  var explicitBook = /(take me|book it|book a|request|go ahead|yes,|yes )/.test(text);
+  if (asksPrice && !explicitBook) wantsRide = false; /* a price question gets a price answer, not a booking */
+  var hasWhen = /(today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|at \d|am\b|pm\b)/.test(text);
+
+  if (locs.length >= 2 || (locs.length >= 1 && (wantsRide || asksPrice))){
+    var fromId = locs.length >= 2 ? locs[0] : $('pickup').value;
+    var toId = locs.length >= 2 ? locs[1] : locs[0];
+    if (fromId === toId){ aiSay('That is the same place twice — tell me where you are headed and I will line it up.'); return; }
+    $('pickup').value = fromId; $('dest').value = toId; S.pinNext = 'pickup'; onRouteChange();
+    showView('rider');
+    if (asksPrice && !wantsRide){
+      aiSay('A ' + CLASSES[S.cls].label + ' ride from ' + loc(fromId).name + ' to ' + loc(toId).name + ' runs ' + aiQuoteLine(fromId, toId) +
+            '. Say "book it" and I will request it.');
+      return;
+    }
+    var when = hasWhen ? ' Omni Rides books for right now, so I have it ready to roll this moment.' : '';
+    if (!S.me){
+      aiSay('Your ride is set up: ' + loc(fromId).name + ' → ' + loc(toId).name + ', ' + aiQuoteLine(fromId, toId) + '.' + when +
+            ' Join or sign in in the Members view — I have opened it for you — then one tap on Request Ride and you are matched.');
+      showView('auth');
+      return;
+    }
+    aiSay('Done — ' + loc(fromId).name + ' → ' + loc(toId).name + ', ' + aiQuoteLine(fromId, toId) + '.' + when + ' Requesting your driver now.');
+    later(function(){ requestRide(); }, 500);
+    return;
+  }
+  if (/(join|sign up|signup|become a member)/.test(text)){
+    aiSay('Joining is one short form in the Members view: name, email, and password. Then book in one tap — your fare is shown before you ride, and you pay your driver in Bitcoin from your own wallet.');
+    showView('auth');
+    return;
+  }
+  if (/(own|fleet|cars|how does omni rides work|what is omni rides)/.test(text)){
+    aiSay('Omni Rides owns no cars and employs no drivers. Driver members bring their own cars, rider members bring their trips, and Omni Rides connects them. Fares are paid wallet-to-wallet — Bitcoin, Bitcoin credits, or Alpine Gold gold-backs.');
+    return;
+  }
+  if (/(pay|bitcoin|btc|credit|gold|wallet)/.test(text)){
+    aiSay('Every fare is paid from your own Bitcoin wallet — it settles on the Bitcoin blockchain, worldwide. Omni Rides fares are paid in Bitcoin (BTC) only. Omni Rides never holds your coins.');
+    return;
+  }
+  if (/(hello|hi|hey)\b/.test(text) || text.trim().length < 4){
+    aiSay('Hello — I can book your ride, quote any fare, or explain driving and earning on Omni Rides. Try: "Take me to the Airport" or "How much to Sky Hub?"');
+    return;
+  }
+  if (/(promo|coupon|discount|offer|save|saving|deal)/.test(text)){
+    aiSay('Your savings live on the Savings page: 33% off your first ride, plus the promo coupons on right now — today that is ' + activePromos().map(function(p){ return p.code + ' (' + p.pct + '% off)'; }).join(', ') + '. Enter a code on the booking card or the Savings page and it comes off your fare.');
+    showView('savings');
+    return;
+  }
+  if (aiModel.ready){ aiAskModel(raw); return; }
+  aiSay('Here is what I can do right now: book a ride ("Take me to the Airport"), quote a fare ("How much to Sky Hub?"), explain driver earnings ("What do I keep as a driver?"), payments, and joining. ' +
+        'For open-ended questions, the smart open model (button below) answers on devices that can run it — free, on-device.');
+}
+function aiAskModel(raw){
+  aiSay('…');
+  var bubble = $('aiLog').lastChild;
+  aiModel.engine.chat.completions.create({
+    messages: [
+      {role:'system', content:'You are the Omni Rides Assistant for Omni Rides, a rides marketplace app by Omni-Present Solutions. Omni Rides owns no cars; independent driver members carry rider members; fares are paid from the rider\'s own wallet in Bitcoin, Bitcoin credits (WEALTHTICKET, PERFECTCERTS), or Alpine Gold gold-backs. Never quote platform rates or percentages. Answer briefly and helpfully.'},
+      {role:'user', content: raw}
+    ], temperature: 0.6, max_tokens: 220
+  }).then(function(res){
+    bubble.innerHTML = '<small>Omni Rides Assistant · Qwen2.5 (open model, on-device)</small>' + esc(res.choices[0].message.content);
+  }).catch(function(){
+    bubble.innerHTML = '<small>Omni Rides Assistant</small>The open model hit a snag — the built-in assistant is still here for bookings, fares, earnings, and payments.';
+  });
+}
+function enableSmartModel(){
+  if (aiModel.ready || aiModel.loading) return;
+  var msg = $('aiModelMsg'), btn = $('aiModelBtn');
+  if (!('gpu' in navigator)){
+    msg.textContent = 'This device\'s browser has no WebGPU, so the downloadable model can\'t run here. The built-in assistant keeps answering — free, on-device, no download.';
+    btn.disabled = true; return;
+  }
+  aiModel.loading = true; btn.disabled = true;
+  msg.textContent = 'Loading the open-model runtime (WebLLM, Apache-2.0)…';
+  import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm/+esm').then(function(webllm){
+    return webllm.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC', {
+      initProgressCallback: function(p){ msg.textContent = 'Downloading the open model once — ' + Math.round((p.progress||0)*100) + '% · ' + (p.text||''); }
+    });
+  }).then(function(engine){
+    aiModel.engine = engine; aiModel.ready = true; aiModel.loading = false;
+    $('aiStatus').textContent = 'Smart open model (Qwen2.5) is live on this device.';
+    msg.textContent = 'Qwen2.5 is running in your browser — open-ended questions now go to it. Bookings and fares still run through the built-in engine.';
+    btn.textContent = 'Smart open model: ON';
+    aiSay('The smart open model is on — ask me anything about Omni Rides, or keep booking by conversation.');
+  }).catch(function(){
+    aiModel.loading = false; btn.disabled = false;
+    msg.textContent = 'The model could not load here (network or device limits). The built-in assistant keeps answering — free, on-device.';
+  });
+}
+(function aiInit(){
+  var log = $('aiLog'); if (!log) return;
+  aiSay('Hello — I\'m the Omni Rides Assistant. Say where you\'re going and I\'ll set the ride up, or ask me anything about fares, savings, and paying in Bitcoin.');
+  ['Take me to the Airport', 'How much is a ride to Sky Hub?', 'How does Omni Rides work?', 'How do I pay?', 'What promos are on?'].forEach(function(q){
+    var b = document.createElement('button'); b.textContent = q;
+    b.addEventListener('click', function(){ $('aiInp').value = q; askAI(); });
+    $('aiQuick').appendChild(b);
+  });
+})();
+</script>
+<footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>Omni Rides is a ride marketplace: riders request trips, independent drivers accept them, and payment settles in Bitcoin. Riders can ask for a smoker-friendly car or a 420-friendly car and drivers can offer either, so the match is clear before the trip starts. Riders save here: a first-ride offer, promo codes, and award credits live on the Savings page. Omni Rides is nationwide — coast to coast — and downloadable anywhere in the world: visitors use it the moment they are in the United States, and private jet charters can be requested from anywhere in the world into the U.S. Need a car moved to another city or state? Post it on the Driveaway page and Omni Rides drivers bring it to you.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
+</body>
+</html>
