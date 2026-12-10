@@ -234,6 +234,22 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
   main{padding:14px 12px 24px}
   .card{padding:14px}
 }
+
+/* ---------- benchmark rebuild 2026-12-09: page-per-view + bottom nav ---------- */
+body{padding-bottom:92px}
+.grid{display:block}
+main{max-width:760px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;background:rgba(7,10,20,.96);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bottomnav button{flex:1;min-height:58px;padding:8px 2px 7px;color:var(--mut);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.bottomnav button .bic{font-size:19px;line-height:1}
+.bottomnav button.on{color:var(--gold2)}
+.whereto{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(245,197,66,.55);border-radius:16px;padding:18px 16px;min-height:64px;font-size:19px;font-weight:800;color:var(--txt);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.whereto .wpin{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,var(--gold),#e0aa22);color:#1a1204;font-size:19px}
+.quicktiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quicktiles button{border:1px solid var(--line);border-radius:14px;padding:14px 12px;text-align:left;background:rgba(255,255,255,.03);min-height:58px}
+.quicktiles button b{display:block;font-size:15px}
+.quicktiles button span{font-size:12px;color:var(--mut)}
+.pagenav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 </style>
 <meta property="og:title" content="Omni Rides | Book a Ride — Rideshare & Airport Rides · Smoker-Friendly, 420-Friendly & Pet-Friendly Rides · Pay for a Ride with Bitcoin" />
 <meta property="og:description" content="Omni Rides is the rider app for the Omni Rides marketplace: request a ride, choose a smoker-friendly or 420-friendly car when you need one, see your fare before you book, save with first-ride and promo offers, and pay your driver in Bitcoin. Omni Rides owns no cars — independent drivers bring the cars and set their availability. Book airport rides, standard cars, SUVs and premium cars, limousine styles and private jet charters — nationwide across the USA, coast to coast, and downloadable anywhere in the world: use it when you are here, and fly private to the USA through the luxury lane." />
@@ -249,7 +265,12 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
   <div class="row spread"><b style="letter-spacing:.18em">OMNI RIDES</b>
     <button class="burger" onclick="toggleSidebar(false)" aria-label="Close menu">&#10005;</button></div>
   <h3>Omni Rides — Rider</h3>
+  <button class="snav" data-nav="home" onclick="showView('home');toggleSidebar(false)">Home <small>map &amp; Where to?</small></button>
   <button class="snav" data-nav="rider" onclick="showView('rider');toggleSidebar(false)">Rider <small>book a ride</small></button>
+  <button class="snav" data-nav="options" onclick="showView('options');toggleSidebar(false)">Ride options <small>class, fare &amp; request</small></button>
+  <button class="snav" data-nav="trip" onclick="showView('trip');toggleSidebar(false)">Your trip <small>driver, PIN &amp; safety</small></button>
+  <button class="snav" data-nav="activity" onclick="showView('activity');toggleSidebar(false)">Activity <small>your trips</small></button>
+  <button class="snav" data-nav="payment" onclick="showView('payment');toggleSidebar(false)">Payment <small>pay your driver</small></button>
   <button class="snav" data-nav="auth" onclick="showView('auth');toggleSidebar(false)">Members <small>sign in / join</small></button>
   <button class="snav" data-nav="messages" onclick="showView('messages');toggleSidebar(false)">Messages <small>trip &amp; support</small></button>
   <button class="snav" data-nav="savings" onclick="showView('savings');toggleSidebar(false)">Savings <small>offers, promos &amp; awards</small></button>
@@ -279,7 +300,7 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
 </header>
 
 <main>
-  <section class="hero" aria-label="Welcome to Omni Rides">
+  <section class="hero" id="heroSec" aria-label="Welcome to Omni Rides">
     <h2>Your ride, your way — <em>even smoker-friendly.</em></h2>
     <p>Omni Rides is the rideshare marketplace for riders: independent drivers bring the cars, you bring the trip, and Omni Rides connects you — with the fare shown before you book and paid wallet-to-wallet — Bitcoin, Bitcoin credits, or Alpine Gold gold-backs. And if you smoke, say so: Omni Rides matches you with drivers who welcome it. No other ride app asks.</p>
     <div class="herocta">
@@ -368,6 +389,19 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
       </div>
       <div class="small mut" id="addrMsg" style="margin-top:6px"></div>
       <p class="small mut mt">Tap any two points on the map to set pickup and destination, or use the lists — Omni Rides works the same on a phone, a tablet, or a computer. Street map &copy; OpenStreetMap contributors &middot; tiles by OpenFreeMap &middot; routing by OSRM &middot; address lookup by Nominatim — open source, every piece.</p>
+    </section>
+
+    <section class="card hidden" id="view-home" aria-label="Home">
+      <h2>Where to?</h2>
+      <button class="whereto" onclick="showView('rider')"><span class="wpin">&#9679;</span><span>Where to?</span></button>
+      <div class="quicktiles">
+        <button onclick="showView('activity')"><b>Activity</b><span>your trips</span></button>
+        <button onclick="showView('payment')"><b>Payment</b><span>pay your driver</span></button>
+        <button onclick="showView('savings')"><b>Savings</b><span>offers, promos &amp; awards</span></button>
+        <button onclick="showView('luxury')"><b>Luxury Lane</b><span>limo &amp; private jet</span></button>
+        <button onclick="showView('messages')"><b>Messages</b><span>trip &amp; support</span></button>
+        <button onclick="showView('auth')"><b>Account</b><span>sign in / join</span></button>
+      </div>
     </section>
 
     <!-- SIDE PANEL -->
@@ -480,8 +514,13 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
         <span class="small mut" id="geoMsg" style="margin-left:8px"></span>
         <label class="fl" for="dest">Destination</label>
         <select class="sel" id="dest" onchange="onRouteChange()"></select>
+        <button class="btn gold block mt2" onclick="showView('options')">See ride options</button>
+      </section>
 
-        <label class="fl">Ride class</label>
+      <!-- RIDE OPTIONS -->
+      <section class="card hidden" id="view-options" aria-label="Ride options">
+        <h2>Ride options</h2>
+<label class="fl">Ride class</label>
         <div class="classes" id="classes">
           <button class="cls on" data-cls="standard" onclick="setClass('standard')"><b>Standard Car</b><span>A beautiful ride, every time — you are looked after</span></button>
           <button class="cls" data-cls="suv" onclick="setClass('suv')"><b>SUV</b><span>Room for everyone, arriving in style</span></button>
@@ -522,8 +561,12 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
           <button class="switch" id="favSw" role="switch" aria-checked="false" aria-label="Request a favorite driver" onclick="toggleFavPref()"></button>
         </div>
         <button class="btn gold block mt2" id="reqBtn" onclick="requestRide()">Request Ride</button>
+      </section>
 
-        <div id="rideStatus" class="hidden">
+      <!-- YOUR TRIP / SAFETY -->
+      <section class="card hidden" id="view-trip" aria-label="Your trip and safety">
+        <h2>Your trip</h2>
+<div id="rideStatus" class="hidden">
           <div class="steps" id="steps">
             <div class="step" data-s="0">Requested</div>
             <div class="step" data-s="1">Matched</div>
@@ -553,8 +596,12 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
           <p class="tiny mut mt">Sharing sends a trip summary from this device — driver, car, plate, route, and trip status — to paste to a trusted contact in any messenger. Live tracking links arrive when the Omni Rides server is live. SOS is not monitored by Omni Rides: it puts your location, your driver, and the plate in front of you fast, with the emergency number. In an emergency, call 911.</p>
           <button class="btn ghost block mt" id="cancelBtn" onclick="cancelRide()">Cancel request</button>
         </div>
+      </section>
 
-        <div id="riderTrips" class="mt2"></div>
+      <!-- ACTIVITY -->
+      <section class="card hidden" id="view-activity" aria-label="Activity — your trips">
+        <h2>Activity</h2>
+<div id="riderTrips" class="mt2"></div>
         <div id="riderAwards" class="mt2"></div>
       </section>
 
@@ -670,8 +717,8 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
       <a href="https://emperorjayel-ops.github.io/dominion-network">Dominion Network <small>media</small></a>
       <a href="https://emperorjayel-ops.github.io/pmi-gods-eye">PMI God's Eye <small>academy</small></a>
       <a href="https://emperorjayel-ops.github.io/clear-magic-mall/">Clear Magic Mall <small>products marketplace</small></a>
-      <a href="../clear-magic-mall/index.html">Clear Magic Mall <small>products — local copy</small></a>
-      <a href="../sleep-over/index.html">Sleep Over <small>stays</small></a>
+      <a href="https://emperorjayel-ops.github.io/clear-magic-mall/">Clear Magic Mall <small>products — local copy</small></a>
+      <a href="https://emperorjayel-ops.github.io/Sleepover/">Sleep Over <small>stays</small></a>
     </div>
     <p class="small mut mt">Omni Rides fares settle wallet-to-wallet in Bitcoin.</p>
   </section>
@@ -805,6 +852,14 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
 
 </main>
 
+<nav class="bottomnav" aria-label="Omni Rides rider navigation">
+  <button data-nav="home" onclick="showView('home')"><span class="bic">&#⌂;</span>Home</button>
+  <button data-nav="rider" onclick="showView('rider')"><span class="bic">&#9679;</span>Book</button>
+  <button data-nav="activity" onclick="showView('activity')"><span class="bic">&#9776;</span>Activity</button>
+  <button data-nav="payment" onclick="showView('payment')"><span class="bic">&#8383;</span>Payment</button>
+  <button data-nav="auth" onclick="showView('auth')"><span class="bic">&#9786;</span>Account</button>
+</nav>
+
 <footer>
   <div class="small">Omni Rides is a platform, not a fleet: it owns no cars, employs no drivers, and holds no rider funds. Drivers are independent; fares settle wallet-to-wallet on the Bitcoin blockchain.</div>
   <div class="small mt"><span class="credit">Created by OPS' Broker</span> &middot; Omni Rides &middot; Omni-Present Solutions, Inc. &middot; &copy; 2026 Omni-Present Solutions, Inc. — All rights reserved &middot; <button class="footlink" onclick="showView('connections')">Connections</button> &middot; <button class="footlink" onclick="showView('install')">Install</button></div>
@@ -904,27 +959,30 @@ function later(fn, ms){ S.timers.push(setTimeout(fn, REDUCED ? Math.min(ms, 400)
 function clearTimers(){ S.timers.forEach(clearTimeout); S.timers = []; }
 
 /* ---------- views / sidebar ---------- */
-var VIEW_IDS = {rider:'view-rider', auth:'authCard',
+var VIEW_IDS = {home:'view-home', rider:'view-rider', options:'view-options', trip:'view-trip', activity:'view-activity', auth:'authCard',
                 messages:'chatCard', assistant:'aiCard', payment:'payBox',
                 install:'view-install', connections:'view-connections',
                 savings:'view-savings', driveaway:'view-driveaway', luxury:'view-luxury', 'rider-agreement':'view-rider-agreement'};
+var VIEW_ALIAS = {book:'rider', account:'auth'};
+var PAGE_IDS = ['heroSec','mapCard','view-home','view-rider','view-options','view-trip','view-activity','payBox','authCard','chatCard','aiCard','view-install','view-connections','view-rider-agreement','view-savings','view-driveaway','view-luxury'];
+var VIEW_PAGES = {home:['heroSec','mapCard','view-home'], rider:['view-rider'], options:['view-options'], trip:['mapCard','view-trip'], activity:['view-activity'], payment:['payBox'], auth:['authCard'], messages:['chatCard'], assistant:['aiCard'], install:['view-install'], connections:['view-connections'], savings:['view-savings'], driveaway:['view-driveaway'], luxury:['view-luxury'], 'rider-agreement':['view-rider-agreement']};
 function showView(v){
-  if (!VIEW_IDS[v]) v = 'rider';
+  if (VIEW_ALIAS[v]) v = VIEW_ALIAS[v];
+  if (!VIEW_PAGES[v]) v = 'home';
   S.view = v;
-  Object.keys(VIEW_IDS).forEach(function(k){
-    var el = $(VIEW_IDS[k]); if (el) el.classList.toggle('hidden', k !== v);
+  var show = VIEW_PAGES[v];
+  PAGE_IDS.forEach(function(id){
+    var el = $(id); if (el) el.classList.toggle('hidden', show.indexOf(id) === -1);
   });
   ['rider','driver','admin'].forEach(function(k){
-    var t = $('tab-'+k); if (t) t.classList.toggle('on', k===v);
+    var tb = $('tab-'+k); if (tb) tb.classList.toggle('on', k===v);
   });
   document.querySelectorAll('#sidebar .snav').forEach(function(b){ b.classList.toggle('on', b.dataset.nav===v); });
-  var map = $('mapCard'); if (map) map.classList.toggle('hidden', v !== 'rider');
+  document.querySelectorAll('.bottomnav button').forEach(function(b){ b.classList.toggle('on', b.dataset.nav===v); });
   var sec = $(VIEW_IDS[v]);
   if (sec && HAS_GSAP && !REDUCED && window.gsap.fromTo)
     gsap.fromTo(sec, {opacity:0, y:14}, {opacity:1, y:0, duration:.38, ease:'power2.out', clearProps:'all'});
-  if (v==='admin') renderAdmin();
-  if (v==='driver') renderDriver();
-  if (v==='need-car') renderNeedCar();
+  if (v==='activity') renderRiderTrips();
   window.scrollTo(0, 0);
 }
 function toggleSidebar(open){
@@ -1469,6 +1527,7 @@ function requestRide(){
   S.trips.push(trip); S.requests.push(trip); S.current = trip;
   $('reqBtn').disabled = true; $('reqBtn').textContent = 'Ride requested';
   $('rideStatus').classList.remove('hidden'); $('payBox').classList.add('hidden'); $('payDone').classList.add('hidden');
+  showView('trip');
   $('rateBox').classList.add('hidden');
   $('drvPinBox').classList.add('hidden'); $('sosBox').classList.add('hidden'); $('shareMsg').textContent = '';
   $('drvPlate').textContent = '';
@@ -2075,7 +2134,7 @@ function renderDriveJobs(){
   }
   if (!('geolocation' in navigator)) $('geoBtn').style.display = 'none';
   onRouteChange(); renderAuth(); renderChat(); renderRiderTrips(); renderSavings(); renderDriveJobs(); hud('Ready');
-  showView('rider');
+  showView('home');
   window.addEventListener('scroll', function(){
     var bt = $('backTop'); if (bt) bt.classList.toggle('hidden', window.scrollY < 400);
   }, {passive:true});
@@ -2333,5 +2392,144 @@ function enableSmartModel(){
 })();
 </script>
 <footer class="seo-about" style="padding:16px 20px;font-size:14px;line-height:1.55;opacity:.85"><p>Omni Rides is a ride marketplace: riders request trips, independent drivers accept them, and payment settles in Bitcoin. Riders can ask for a smoker-friendly car or a 420-friendly car and drivers can offer either, so the match is clear before the trip starts. Riders save here: a first-ride offer, promo codes, and award credits live on the Savings page. Omni Rides is nationwide — coast to coast — and downloadable anywhere in the world: visitors use it the moment they are in the United States, and private jet charters can be requested from anywhere in the world into the U.S. Need a car moved to another city or state? Post it on the Driveaway page and Omni Rides drivers bring it to you.</p><p>Created by OPS' Broker — Omni-Present Solutions, Inc., Fort Valley, Georgia.</p></footer>
+<!-- ===== Goddess — on-device assistant seat (planted by Omni-Present Solutions) ===== -->
+<style>
+#gds-head{position:fixed;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#0a1730;z-index:2147483000;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#gds-head svg{display:block}
+#gds-pop{position:fixed;left:12px;bottom:68px;max-width:250px;background:#0a1730;color:#e8ecf4;border:1.5px solid #c9a227;border-radius:12px;padding:10px 12px;z-index:2147483001;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
+#gds-pop p{margin:0 0 8px}
+#gds-pop button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;margin-right:6px}
+#gds-pop button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
+#gds-page{position:fixed;inset:0;background:#0a1730;color:#e8ecf4;z-index:2147483002;display:none;overflow:auto;font:15px/1.5 system-ui,sans-serif}
+#gds-page .gwrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+#gds-page h2{color:#f3d27a;margin:0 0 4px;font-size:22px}
+#gds-page h3{color:#f3d27a;margin:20px 0 6px;font-size:16px}
+#gds-page .muted{color:#aeb9cf;font-size:13px}
+#gds-page .card{border:1px solid #2a3a5f;border-radius:12px;padding:12px 14px;margin:12px 0;background:#0e1e3d}
+#gds-page .gmsg{margin:0 0 10px}
+#gds-page .gmsg b{color:#f3d27a}
+#gds-log{max-height:320px;overflow:auto}
+#gds-page input[type=text],#gds-page textarea{width:100%;box-sizing:border-box;background:#0a1730;color:#e8ecf4;border:1px solid #33477a;border-radius:8px;padding:9px 10px;font:inherit}
+#gds-page .row{display:flex;gap:8px;margin-top:8px}
+#gds-page .row input{flex:1}
+#gds-page button{background:#1d2c4d;color:#e8ecf4;border:1px solid #33477a;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+#gds-page button.gold{background:#c9a227;color:#0a1730;border-color:#c9a227;font-weight:700}
+#gds-page .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#gds-page .chips button{font-size:12.5px;padding:5px 11px}
+#gds-page ul{margin:6px 0;padding-left:18px}
+#gds-back{margin-bottom:10px}
+</style>
+<button id="gds-head" aria-label="Ask Goddess for help" title="Goddess — your on-device assistant">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0a1730" stroke="#c9a227" stroke-width="2"/><path d="M13.5 7.5l2.2 3.2L20 6.4l4.3 4.3 2.2-3.2-1.2 5.5H14.7z" fill="#c9a227"/><circle cx="20" cy="18" r="5.6" fill="#f3d27a"/><path d="M8.5 33.5c2.2-6.8 6.2-9.8 11.5-9.8s9.3 3 11.5 9.8" fill="#f3d27a"/></svg>
+</button>
+<div id="gds-pop" role="dialog" aria-label="Goddess offers help">
+<p>Do you need any help from Goddess?</p>
+<button class="gold" id="gds-pop-yes">Yes, please</button><button id="gds-pop-no">Not now</button>
+</div>
+<div id="gds-page" role="dialog" aria-label="Goddess assistant">
+<div class="gwrap">
+<button id="gds-back">&larr; Back to Omni Rides</button>
+<h2>Goddess — your on-device assistant</h2>
+<p class="muted">Goddess lives right here in Omni Rides, on your device. She is a local assistant — she is not connected to a live server, and nothing you ask her leaves this device. She helps you find things and understand this app, and she can help you word a message — but she never sends anything, never moves money, and never approves anything. Questions she can't answer from this app's public pages go on a list for the team.</p>
+<div class="card"><h3 style="margin-top:0">Who she is — her character</h3>
+<p class="gmsg"><b>Brain:</b> she answers from this app's public pages and what she remembers on this device. <b>Heart:</b> she is on your side and watches for what you might need. <b>Courage:</b> she tells the truth straight, even when the answer is "that isn't public." <b>Obedience:</b> she does what you ask inside her lane — finding, explaining, and helping you word things. <b>God Mode — truth both ways:</b> she never states as fact anything her information doesn't support; when she doesn't know, she says exactly that, and she checks anything you draft to send against what this app actually says before you send it.</p></div>
+<h3>Ask Goddess</h3>
+<div class="card">
+<div id="gds-log"><p class="gmsg"><b>Goddess:</b> Hello — I'm Goddess, your on-device assistant in Omni Rides. Ask me how something in this app works, or tap one of these:</p></div>
+<div class="chips" id="gds-chips"></div>
+<div class="row"><input type="text" id="gds-q" placeholder="Ask Goddess…" aria-label="Ask Goddess"><button class="gold" id="gds-send">Ask</button></div>
+<p class="muted">Tip: say "remember …" and she'll keep it in her memory on this device.</p>
+</div>
+<h3>Word a message — she drafts, you send</h3>
+<div class="card">
+<textarea id="gds-draft" rows="4" placeholder="Write a message you're thinking of sending, and Goddess will check it against what this app actually says."></textarea>
+<div class="row"><button id="gds-check">Check my draft</button><button id="gds-copy">Copy draft</button></div>
+<p class="gmsg" id="gds-verdict" style="margin-top:8px"></p>
+<p class="muted">Goddess never sends. If it checks out, copy it and send it yourself from your own app.</p>
+</div>
+<h3>Waiting for the team</h3>
+<div class="card"><p class="muted" style="margin-top:0">Questions Goddess couldn't answer from the public pages are kept here, on this device, for the team to pick up. Nothing here is sent anywhere by itself.</p>
+<ul id="gds-pile"></ul></div>
+</div>
+</div>
+<script>
+(function(){
+if(window.__GODDESS_SEAT__) return; window.__GODDESS_SEAT__ = true;
+var APP = "Omni Rides", NS = "ops.omnirides.rider";
+var QA = [{"q": "What is Omni Rides?", "keys": ["what is omni rides rideshare platform"], "a": "Omni Rides is the Southern hospitality of transportation \u2014 a rideshare marketplace where independent drivers and riders meet. Omni Rides is a platform, not a fleet: it owns no cars and employs no drivers, and fares settle wallet-to-wallet on the Bitcoin blockchain. Every level, from a standard car to a private jet, is treated luxurious."}, {"q": "How do I book a ride?", "keys": ["book ride get car request trip"], "a": "Open Book a Ride, set your pickup and destination, and choose your ride \u2014 standard cars, SUVs, pet-friendly, smoker-friendly or smoke-free cars, limos, and private jets are all on the tiers page. Before your ride, you see your driver's plate and photo, and a PIN starts the trip."}, {"q": "Is there a first ride offer?", "keys": ["first ride offer discount promo coupon 33"], "a": "Yes \u2014 new riders get 33% off their first ride, applied in the fare before you pay. The Savings page holds offers, promo codes, and awards you can use on rides."}, {"q": "How do I pay for a ride?", "keys": ["pay payment bitcoin wallet fare"], "a": "Rides are paid in the FinSwap payment set \u2014 Bitcoin, Bitcoin credits, and Alpine Gold gold-backed currency \u2014 settling wallet-to-wallet between you and your driver."}, {"q": "Can I get a smoker-friendly or pet-friendly ride?", "keys": ["smoker friendly pet friendly smoke free 420 choose"], "a": "Yes \u2014 drivers set whether their car is smoker-friendly, 420-friendly, pet-friendly, or smoke-free, and you choose the ride that fits you when you book."}, {"q": "Who made this app?", "keys": ["who made built created company omni-present solutions ops"], "a": "This app is by Omni-Present Solutions, Inc., headquartered in Fort Valley, Georgia."}, {"q": "What other apps are in the family?", "keys": ["other apps family sister apps excalibur finswap hiiyah dominion rides sleep mall"], "a": "The Omni-Present Solutions family: Excalibur Line (hover-rail travel and cargo), FinSwap and FinSwap Wallet (finance), HIIYAH (calling), Dominion Network (TV, radio and media), PMI God's Eye, Omni Rides, Sleep Over (stays), and Clear Magic Mall \u2014 plus the Excalibur Line game. Each app has a Connections link that points to the others."}];
+var SAFE = ["33%"];
+var MEM_KEY = NS + '.goddess.memory', PILE_KEY = NS + '.goddess.pile';
+function ls(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
+function ss(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function pile(){ return ls(PILE_KEY, []); }
+function addPile(text){ var p = pile(); p.unshift({ text: text, t: new Date().toISOString() }); ss(PILE_KEY, p.slice(0, 50)); renderPile(); }
+function renderPile(){ var ul = document.getElementById('gds-pile'); if(!ul) return; var p = pile();
+  ul.innerHTML = p.length ? p.map(function(x){ return '<li>' + esc(x.text) + '</li>'; }).join('') : '<li class="muted">Nothing waiting right now.</li>'; }
+function esc(s){ return (s || '').replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+function memory(){ return ls(MEM_KEY, []); }
+var PRIVATE_RE = /(split|percentage|percent|commission|what (fee|cut|share)|how much (do you|does (ops|omni|the platform|the app)|you guys) (keep|take|make|charge)|fee (is|are|structure)|revenue share|ops'?s? share|platform (fee|cut|share)|earnings (split|breakdown))/i;
+function isPrivate(q){ return PRIVATE_RE.test(q); }
+var STOP = {what:1,is:1,the:1,a:1,an:1,of:1,for:1,to:1,do:1,does:1,did:1,you:1,your:1,me:1,my:1,we:1,our:1,it:1,in:1,on:1,and:1,or:1,are:1,can:1,i:1,how:1,when:1,who:1,this:1,that:1,with:1,from:1};
+function toks(s){ return (s || '').toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(function(w){ return w.length > 2 && !STOP[w]; }); }
+function answer(q){
+  var raw = q || ''; q = raw.toLowerCase();
+  if(isPrivate(raw)){
+    addPile(raw);
+    return 'That part isn\'t public — those numbers live in the sign-up agreement and each member\'s own back office, not on the public pages I read from. I\'ve put your question on the list for the team, and they can walk you through it from your agreement.';
+  }
+  var rm = raw.match(/^\s*remember\s+(.+)/i);
+  if(rm){ var m = memory(); m.push({ text: rm[1].trim(), t: new Date().toISOString() }); ss(MEM_KEY, m.slice(-100)); return 'Remembered — it\'s in my memory on this device: "' + rm[1].trim() + '"'; }
+  var qt = toks(raw), best = null, bs = 0;
+  QA.forEach(function(e){ var et = {}; e.keys.forEach(function(k){ toks(k).forEach(function(w){ et[w] = 1; }); }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); var qs = 0; toks(e.q).forEach(function(w){ if(qt.indexOf(w) !== -1) qs++; }); s += 2 * qs; if(s > bs){ bs = s; best = e; } });
+  if(best && bs >= (qt.length <= 3 ? 2 : 3)) return best.a;
+  var mem = memory(), mb = null, ms = 0;
+  mem.forEach(function(en){ var et = {}; toks(en.text).forEach(function(w){ et[w] = 1; }); var s = 0; qt.forEach(function(w){ if(et[w]) s++; }); if(s > ms){ ms = s; mb = en; } });
+  if(mb && ms >= 2) return 'From my memory on this device: ' + mb.text;
+  addPile(raw);
+  return 'I don\'t have that in ' + APP + '\'s public pages, so I won\'t guess at it. I\'ve put your question on the list for the team — and if it\'s about finding something in the app, tell me what you\'re looking at and I\'ll point you to the right page.';
+}
+function claimCheck(text){
+  var t = text || '', flags = [];
+  var pcts = t.match(/\d+(?:\.\d+)?\s?%/g) || [];
+  pcts.forEach(function(p){ var n = p.replace(/\s/g, ''); if(SAFE.indexOf(n) === -1) flags.push('"' + p + '" isn\'t a number ' + APP + ' states on its public pages'); });
+  if(/\$\s?\d/.test(t) && !SAFE.some(function(s){ return t.replace(/\s/g, '').indexOf(s) !== -1; })) flags.push('a dollar figure that ' + APP + ' doesn\'t state publicly in my pages');
+  if(/(fee|split|commission|we keep|ops keeps|platform takes)/i.test(t) && pcts.length) flags.push('money-split or fee claims belong in the agreement, not in a message from the public pages');
+  if(flags.length) return { ok: false, text: 'Hold on — the truth gate flags this: ' + flags.join('; ') + '. I can\'t clear that to send as written.' };
+  return { ok: true, text: 'That checks out against what ' + APP + ' says publicly. Copy it and send it yourself whenever you\'re ready — I never send for you.' };
+}
+/* --- panel --- */
+var page = document.getElementById('gds-page'), log = document.getElementById('gds-log');
+function say(who, text){ var p = document.createElement('p'); p.className = 'gmsg'; p.innerHTML = '<b>' + esc(who) + ':</b> ' + esc(text); log.appendChild(p); log.scrollTop = log.scrollHeight; }
+function openPage(){ page.style.display = 'block'; hidePop(); renderPile(); }
+function closePage(){ page.style.display = 'none'; poke(); }
+document.getElementById('gds-head').addEventListener('click', openPage);
+document.getElementById('gds-back').addEventListener('click', closePage);
+var chips = document.getElementById('gds-chips');
+QA.slice(0, 4).forEach(function(e){ var b = document.createElement('button'); b.textContent = e.q; b.addEventListener('click', function(){ say('You', e.q); say('Goddess', answer(e.q)); }); chips.appendChild(b); });
+function ask(){ var inp = document.getElementById('gds-q'); var v = inp.value.trim(); if(!v) return; inp.value = ''; say('You', v); say('Goddess', answer(v)); }
+document.getElementById('gds-send').addEventListener('click', ask);
+document.getElementById('gds-q').addEventListener('keydown', function(e){ if(e.key === 'Enter') ask(); });
+document.getElementById('gds-check').addEventListener('click', function(){ var d = document.getElementById('gds-draft').value; var v = document.getElementById('gds-verdict'); if(!d.trim()){ v.textContent = 'Write a draft first and I\'ll check it.'; return; } var r = claimCheck(d); v.innerHTML = '<b>Goddess:</b> ' + esc(r.text); });
+document.getElementById('gds-copy').addEventListener('click', function(){ var d = document.getElementById('gds-draft'); d.select(); try{ navigator.clipboard.writeText(d.value); }catch(e){ try{ document.execCommand('copy'); }catch(e2){} } document.getElementById('gds-verdict').innerHTML = '<b>Goddess:</b> Copied. Send it yourself from your own app — I never send.'; });
+/* --- idle floating head pop-up --- */
+var IDLE_MS = 45000, COOLDOWN_MS = 10 * 60 * 1000;
+var lastAct = Date.now(), cooldownUntil = 0, popShownThisStretch = false, popVisible = false;
+var pop = document.getElementById('gds-pop');
+function showPop(){ if(popVisible || page.style.display === 'block') return; pop.style.display = 'block'; popVisible = true; popShownThisStretch = true; }
+function hidePop(){ pop.style.display = 'none'; popVisible = false; }
+function poke(){ lastAct = Date.now(); if(popVisible){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; } popShownThisStretch = false; }
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(ev){ window.addEventListener(ev, function(e){ if(e.target && (e.target.id === 'gds-pop' || e.target.closest && e.target.closest('#gds-pop'))) return; poke(); }, { passive: true }); });
+window.addEventListener('scroll', function(){ poke(); }, { passive: true });
+document.getElementById('gds-pop-yes').addEventListener('click', function(){ openPage(); });
+document.getElementById('gds-pop-no').addEventListener('click', function(){ hidePop(); cooldownUntil = Date.now() + COOLDOWN_MS; lastAct = Date.now(); });
+setInterval(function(){ if(!popVisible && !popShownThisStretch && Date.now() - lastAct >= IDLE_MS && Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); }, 3000);
+window.GODDESS_SEAT = { answer: answer, claimCheck: claimCheck, open: openPage, pile: pile,
+  _testIdle: function(){ lastAct = 0; popShownThisStretch = false; if(Date.now() >= cooldownUntil && page.style.display !== 'block') showPop(); return popVisible; },
+  _popVisible: function(){ return popVisible; }, _poke: poke };
+renderPile();
+})();
+</script>
+<!-- ===== /Goddess seat ===== -->
+
 </body>
 </html>
