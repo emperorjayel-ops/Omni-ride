@@ -259,7 +259,7 @@ main{max-width:760px}
 <meta name="twitter:description" content="Omni Rides is the rider app for the Omni Rides marketplace: request a ride, choose a smoker-friendly or 420-friendly car when you need one, see your fare before you book, save with first-ride and promo offers, and pay your driver in Bitcoin. Omni Rides owns no cars — independent drivers bring the cars and set their availability. Book airport rides, standard cars, SUVs and premium cars, limousine styles and private jet charters — nationwide across the USA, coast to coast, and downloadable anywhere in the world: use it when you are here, and fly private to the USA through the luxury lane." />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Omni Rides", "description": "The Omni Rides rider app: request a ride from independent drivers, choose a smoker-friendly or 420-friendly car, see the fare before booking, save with offers and promo codes, and pay in Bitcoin.", "applicationCategory": "TravelApplication", "operatingSystem": "Any (web browser)", "areaServed": "Atlanta, Georgia", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Omni-Present Solutions, Inc."}}</script>
 </head>
-<body>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="Omni Rides navigation"><a class="om-brand" href="../index.html">Omni Rides</a><div class="om-links"><a href="../omni-rides-rider/index.html" aria-current="page">Rider app</a><a href="../omni-rides-driver/index.html">Driver app</a></div><a class="om-back" href="../index.html">← Back to Omni Rides</a></nav>
 <div class="scrim" id="scrim" onclick="toggleSidebar(false)"></div>
 <aside class="sidebar" id="sidebar" aria-label="Omni Rides menu">
   <div class="row spread"><b style="letter-spacing:.18em">OMNI RIDES</b>
@@ -853,7 +853,7 @@ main{max-width:760px}
 </main>
 
 <nav class="bottomnav" aria-label="Omni Rides rider navigation">
-  <button data-nav="home" onclick="showView('home')"><span class="bic">&#⌂;</span>Home</button>
+  <button data-nav="home" onclick="showView('home')"><span class="bic">&#8962;</span>Home</button>
   <button data-nav="rider" onclick="showView('rider')"><span class="bic">&#9679;</span>Book</button>
   <button data-nav="activity" onclick="showView('activity')"><span class="bic">&#9776;</span>Activity</button>
   <button data-nav="payment" onclick="showView('payment')"><span class="bic">&#8383;</span>Payment</button>
@@ -2531,5 +2531,6 @@ renderPile();
 </script>
 <!-- ===== /Goddess seat ===== -->
 
+<script id="om-nav-offset">(function(){function off(){var bar=document.querySelector(".om-topbar");if(!bar)return;var h=Math.ceil(bar.getBoundingClientRect().height);var mv=0;[].slice.call(document.querySelectorAll("body *")).forEach(function(e){if(e.classList.contains("om-topbar")||e.closest(".om-topbar")||e.classList.contains("scrim"))return;var cs=getComputedStyle(e);if(cs.position!=="fixed")return;if(cs.bottom!=="auto"&&cs.top==="auto")return;if(parseFloat(cs.top)===0){e.style.top=h+"px";if(cs.height&&e.tagName==="ASIDE"){e.style.height="calc(100vh - "+h+"px)";}mv++;}});return mv;}function run(){try{off();}catch(x){}}if(document.readyState!=="loading")run();else document.addEventListener("DOMContentLoaded",run);window.addEventListener("resize",run);})();</script>
 </body>
 </html>
