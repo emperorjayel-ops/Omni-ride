@@ -278,6 +278,7 @@ main{max-width:760px}
   <button class="snav" data-nav="luxury" onclick="showView('luxury');toggleSidebar(false)">Luxury Lane <small>limo &amp; private jet</small></button>
   <button class="snav" data-nav="assistant" onclick="showView('assistant');toggleSidebar(false)">Assistant <small>ask Omni Rides</small></button>
   <button class="snav" data-nav="install" onclick="showView('install');toggleSidebar(false)">Install <small>add to home screen</small></button>
+  <button class="snav" data-nav="tartarian" onclick="showView('tartarian');toggleSidebar(false)">Tartarian Trade Show <small>world market · 2027</small></button>
   <p class="tiny mut mt2">Omni Rides is a platform, not a fleet: it owns no cars, employs no drivers, and holds no rider funds. Drivers are independent; fares settle wallet-to-wallet on the Bitcoin blockchain. This is the rider app — driving lives in the separate Omni Rides Driver app.</p>
 </aside>
 
@@ -703,7 +704,7 @@ main{max-width:760px}
     <p class="small mut">1. Open this page in Safari.<br>2. Tap the Share button.<br>3. Tap &ldquo;Add to Home Screen&rdquo;.<br>4. Tap Add — Omni Rides now sits on your home screen.</p>
     <h3>On Android (Chrome)</h3>
     <p class="small mut">1. Open this page in Chrome.<br>2. Tap the menu (three dots).<br>3. Tap &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.<br>4. Confirm — Omni Rides now sits on your home screen.</p>
-    <div class="notice mt">Store status, stated plainly: web install works today. The Google Play submission for Omni Rides is queued and is not yet live, and there is no Apple App Store listing yet.</div>
+    <div class="notice mt">Store status, stated plainly: web install works today, and Omni Rides is live on Google Play — <a href="https://play.google.com/store/apps/details?id=com.omnipresentsolutions.omnirides" target="_blank" rel="noopener">Open Omni Rides on Google Play</a>. There is no Apple App Store listing yet.</div>
   </section>
 
   <!-- CONNECTIONS -->
@@ -717,10 +718,29 @@ main{max-width:760px}
       <a href="https://emperorjayel-ops.github.io/dominion-network">Dominion Network <small>media</small></a>
       <a href="https://emperorjayel-ops.github.io/pmi-gods-eye">PMI God's Eye <small>academy</small></a>
       <a href="https://emperorjayel-ops.github.io/clear-magic-mall/">Clear Magic Mall <small>products marketplace</small></a>
-      <a href="https://emperorjayel-ops.github.io/clear-magic-mall/">Clear Magic Mall <small>products — local copy</small></a>
       <a href="https://emperorjayel-ops.github.io/Sleepover/">Sleep Over <small>stays</small></a>
     </div>
     <p class="small mut mt">Omni Rides fares settle wallet-to-wallet in Bitcoin.</p>
+  </section>
+
+  <!-- TARTARIAN WORLD MARKET TRADE SHOW -->
+  <section class="card mt2 hidden" id="view-tartarian" aria-label="Tartarian World Market Trade Show">
+    <h2>Tartarian World Market Trade Show</h2>
+    <p class="small mut"><b>September 20 – December 24, 2027</b> · Headquartered in Fort Valley, Georgia · Airs in <b>134 countries</b> on Dominion Network. Payment: <b>Bitcoin and Goldbacks only</b> — no cash. Contact: <a href="mailto:treasurerjayel@p3smartcity.com"><b>treasurerjayel@p3smartcity.com</b></a> · <a href="tel:+17024175592"><b>702-417-5592</b></a></p>
+    <h3>Sponsorship</h3>
+    <p class="small mut">Silver <b>$3,300</b> · Gold <b>$33,000</b> · Diamond <b>$330,000</b> · ELITE <b>$3,300,000</b>. Omni-Present Solutions is the <b>ELITE host</b> of the show — and <b>all partners are automatically Diamond</b>.</p>
+    <h3>Vendors — new products only</h3>
+    <p class="small mut">Vendor space is for <b>new products only</b>: new technology, new gaming systems, new energy. Space is <b>$40/sq ft</b>: 10x10 <b>$4,000</b> · 10x20 <b>$8,000</b> · 10x30 <b>$12,000</b> · 20x20 island <b>$18,400</b> · 20x30 island <b>$27,600</b> · 30x30 island <b>$41,400</b>.</p>
+    <h3>Food vendors — sign up here</h3>
+    <p class="small mut">Food vendors get <b>free entry</b>, a <b>Gold-size space even at Silver</b>, TV/radio coverage, and a listing as a <b>Gold sponsor</b>. Feeding is for <b>event staff</b> — a base of 100 people, plus 50 per tier over Gold.</p>
+    <p class="small mut"><b>Approved food:</b> healthy food, fruits and vegetables, all seafood, bison, goat, desserts, and plant-based. <b>Not served:</b> no chicken, no pork, no beef, no dairy.</p>
+    <p class="small mut">Alcohol vendors need a <b>mobile liquor license</b>. 420-friendly <b>licensed pop-ups only</b>. To sign up, contact <a href="mailto:treasurerjayel@p3smartcity.com"><b>treasurerjayel@p3smartcity.com</b></a> or <a href="tel:+17024175592"><b>702-417-5592</b></a> — payment is Bitcoin and Goldbacks only, no cash.</p>
+  </section>
+
+  <!-- NOT FOUND -->
+  <section class="card mt2 hidden" id="view-notfound" aria-label="Page not found">
+    <h2>That page isn't in this app</h2>
+    <p class="small mut">The address you followed doesn't match any page here. <button class="footlink" onclick="showView('home')">Go to the Home page</button> — every page is one tap from there.</p>
   </section>
 
   <!-- NEED A CAR -->
@@ -862,7 +882,8 @@ main{max-width:760px}
 
 <footer>
   <div class="small">Omni Rides is a platform, not a fleet: it owns no cars, employs no drivers, and holds no rider funds. Drivers are independent; fares settle wallet-to-wallet on the Bitcoin blockchain.</div>
-  <div class="small mt"><span class="credit">Created by OPS' Broker</span> &middot; Omni Rides &middot; Omni-Present Solutions, Inc. &middot; &copy; 2026 Omni-Present Solutions, Inc. — All rights reserved &middot; <button class="footlink" onclick="showView('connections')">Connections</button> &middot; <button class="footlink" onclick="showView('install')">Install</button></div>
+  <div class="small mt"><span class="credit">Created by OPS' Broker</span> &middot; Omni Rides &middot; Omni-Present Solutions, Inc. &middot; &copy; 2026 Omni-Present Solutions, Inc. — All rights reserved &middot; <button class="footlink" onclick="showView('connections')">Connections</button> &middot; <button class="footlink" onclick="showView('install')">Install</button> &middot; <button class="footlink" onclick="showView('tartarian')">Tartarian Trade Show</button> &middot; <a class="footlink" href="../privacy.html">Privacy Policy</a></div>
+  <div class="small mt">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
 </footer>
 
 <button id="backTop" class="backtop hidden" onclick="window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'})" aria-label="Back to top">&#8593;</button>
@@ -961,14 +982,14 @@ function clearTimers(){ S.timers.forEach(clearTimeout); S.timers = []; }
 /* ---------- views / sidebar ---------- */
 var VIEW_IDS = {home:'view-home', rider:'view-rider', options:'view-options', trip:'view-trip', activity:'view-activity', auth:'authCard',
                 messages:'chatCard', assistant:'aiCard', payment:'payBox',
-                install:'view-install', connections:'view-connections',
+                install:'view-install', connections:'view-connections', tartarian:'view-tartarian', notfound:'view-notfound',
                 savings:'view-savings', driveaway:'view-driveaway', luxury:'view-luxury', 'rider-agreement':'view-rider-agreement'};
 var VIEW_ALIAS = {book:'rider', account:'auth'};
-var PAGE_IDS = ['heroSec','mapCard','view-home','view-rider','view-options','view-trip','view-activity','payBox','authCard','chatCard','aiCard','view-install','view-connections','view-rider-agreement','view-savings','view-driveaway','view-luxury'];
-var VIEW_PAGES = {home:['heroSec','mapCard','view-home'], rider:['view-rider'], options:['view-options'], trip:['mapCard','view-trip'], activity:['view-activity'], payment:['payBox'], auth:['authCard'], messages:['chatCard'], assistant:['aiCard'], install:['view-install'], connections:['view-connections'], savings:['view-savings'], driveaway:['view-driveaway'], luxury:['view-luxury'], 'rider-agreement':['view-rider-agreement']};
+var PAGE_IDS = ['heroSec','mapCard','view-home','view-rider','view-options','view-trip','view-activity','payBox','authCard','chatCard','aiCard','view-install','view-connections','view-tartarian','view-notfound','view-rider-agreement','view-savings','view-driveaway','view-luxury'];
+var VIEW_PAGES = {home:['heroSec','mapCard','view-home'], rider:['view-rider'], options:['view-options'], trip:['mapCard','view-trip'], activity:['view-activity'], payment:['payBox'], auth:['authCard'], messages:['chatCard'], assistant:['aiCard'], install:['view-install'], connections:['view-connections'], tartarian:['view-tartarian'], notfound:['view-notfound'], savings:['view-savings'], driveaway:['view-driveaway'], luxury:['view-luxury'], 'rider-agreement':['view-rider-agreement']};
 function showView(v){
   if (VIEW_ALIAS[v]) v = VIEW_ALIAS[v];
-  if (!VIEW_PAGES[v]) v = 'home';
+  if (!VIEW_PAGES[v]) v = 'notfound';
   S.view = v;
   var show = VIEW_PAGES[v];
   PAGE_IDS.forEach(function(id){
