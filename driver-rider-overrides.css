@@ -1,0 +1,14 @@
+/* =====================================================================
+   Omni Rides — Driver app + Rider app (omni-rides-driver/index.html and
+   omni-rides-rider/index.html — the two files share identical CSS)
+   Phone sizing fixes (audit Dec 22, 2026)
+   HOW TO APPLY: add this whole block as a NEW <style> element at the very
+   end of <head> in BOTH files, AFTER all existing <style> blocks.
+   Sizing/spacing only.
+   ===================================================================== */
+
+/* Sidebar menu rows measured ~42px tall — pad to the 44px tap standard. */
+.sidebar a,.sidebar .snav{min-height:44px}
+
+/* Any checkbox/radio in these pages: keep at or above the 24px floor. */
+input[type="checkbox"],input[type="radio"]{min-width:24px;min-height:24px}

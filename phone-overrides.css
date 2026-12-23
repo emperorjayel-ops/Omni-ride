@@ -1,0 +1,27 @@
+/* =====================================================================
+   Omni Rides (index.html) — phone sizing fixes (audit Dec 22, 2026)
+   HOW TO APPLY: add this whole block as a NEW <style> element at the very
+   end of <head> in index.html, AFTER all existing <style> blocks.
+   The .om-topbar is injected into every Omni Rides page by the shared
+   topbar snippet, so this same block should be added to
+   group-bookings.html, flights.html, rental-cars.html,
+   airport-transfers.html and tartarian.html as well (see FIX-NOTES.md).
+   Sizing/spacing only.
+   ===================================================================== */
+
+/* Checkbox measured 13x13 — below the 24px hard floor. */
+input[type="checkbox"],input[type="radio"]{min-width:24px;min-height:24px}
+
+@media (max-width:640px){
+  /* Top bar measured 220px tall: the 7 section links wrapped into
+     several rows. Keep them on ONE scrollable row instead (same links,
+     same order — the pattern Sleep Over already uses for its chips),
+     and trim the bar padding. */
+  .om-topbar{padding:8px 10px;gap:8px}
+  .om-topbar .om-links{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  .om-topbar .om-links::-webkit-scrollbar{display:none}
+  /* Bar links measured 35px tall (18px as plain text on sub-pages) —
+     pad every bar link to the 44px tap standard. */
+  .om-topbar a{min-height:44px;display:inline-flex;align-items:center}
+  .om-topbar .om-back{justify-content:center}
+}
