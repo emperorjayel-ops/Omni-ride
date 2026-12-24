@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Yachts | Omni Rides Rentals — Group Bookings &amp; Group Travel</title>
+<meta name="description" content="Omni Rides group bookings and group travel: yachts, limos, charter buses &amp; party buses, and private jets — listed by their owners at their own rates, booked at least 24 hours in advance.">
+<meta name="theme-color" content="#0a1128">
+<style>
+  :root{--bg:#070a14;--panel:#0e1530;--ink:#eef1ff;--mut:#a7b0d0;--gold:#f5c451;--teal:#37e0c8;--line:rgba(167,176,208,.22)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 80% -10%,rgba(245,196,81,.14),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(55,224,200,.10),transparent 55%),var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 20px 40px}
+  header{display:flex;align-items:center;gap:12px;padding:6px 0 26px}
+  .mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#a8743f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#17100d;font-size:19px}
+  header b{font-size:19px;letter-spacing:.2px}
+  header span{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+  .kicker{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}
+  h1{font-size:40px;line-height:1.12;margin:10px 0 12px}
+  h1 em{color:var(--gold);font-style:normal}
+  .lede{color:var(--mut);font-size:16.5px;max-width:640px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}h1{font-size:31px}}
+  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink)}
+  .card:hover{border-color:var(--gold)}
+  .card h2{font-size:23px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14.5px}
+  .go{display:inline-block;margin-top:16px;background:var(--gold);color:#17100d;font-weight:700;border-radius:999px;padding:10px 20px;font-size:14.5px}
+  .card.driver .go{background:var(--teal)}
+  .note{margin-top:22px;color:var(--mut);font-size:13.5px}
+  footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px}
+  footer a{color:var(--mut)}
+
+  /* Rentals marketplace */
+  #rentals,#luxury-cars{scroll-margin-top:70px}
+  .rtitle{font-size:30px;line-height:1.15;margin:8px 0 10px}
+  .rtitle em{color:var(--gold);font-style:normal}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}
+  .panel h2{font-size:23px;margin-bottom:8px}
+  .panel p{color:var(--mut);font-size:14.5px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:22px}
+  .tile{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+  .tile:hover{border-color:var(--gold)}
+  .tile img{width:100%;height:130px;object-fit:cover;display:block;background:#0a1022}
+  .tile .tt{padding:12px 14px}
+  .tile h3{font-size:16.5px}
+  .tile p{color:var(--mut);font-size:12.5px;margin-top:2px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-top:8px}
+  .tag.now{background:rgba(55,224,200,.15);color:var(--teal);border:1px solid rgba(55,224,200,.4)}
+  .tag.h24{background:rgba(245,196,81,.13);color:var(--gold);border:1px solid rgba(245,196,81,.4)}
+  .cathead{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+  .cathead img{width:150px;height:100px;object-fit:cover;border-radius:12px;flex:none;background:#0a1022}
+  .cathead p{margin-top:2px}
+  @media(max-width:640px){.cathead{flex-direction:column;align-items:flex-start}.cathead img{width:100%;height:150px}}
+  .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:6px}
+  .lcard{background:#0a1022;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .lcard img{width:100%;height:140px;object-fit:cover;display:block;background:#0a1022}
+  .lcard .lb{padding:12px 14px}
+  .lcard h4{font-size:15.5px}
+  .lcard .own{color:var(--mut);font-size:12.5px}
+  .lcard .rate{color:var(--gold);font-weight:700;font-size:15px;margin-top:4px}
+  .lcard .loc{color:var(--mut);font-size:12.5px}
+  .bookbtn{display:inline-block;margin-top:10px;background:var(--gold);color:#17100d;font-weight:700;border:0;border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit}
+  .badge{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .empty{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14px;margin-top:6px}
+  .groupbanner{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink)}
+  .groupbanner:hover{border-color:var(--gold)}
+  .groupbanner img{width:170px;height:110px;object-fit:cover;border-radius:12px;flex:none;background:#0a1022}
+  @media(max-width:640px){.groupbanner{flex-direction:column;align-items:flex-start}.groupbanner img{width:100%;height:150px}}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.frow{grid-template-columns:1fr}}
+  .fld{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+  .fld label{font-size:12.5px;font-weight:700;color:var(--mut);letter-spacing:.4px;text-transform:uppercase}
+  .fld input,.fld select,.fld textarea{background:#0a1022;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:14.5px;font-family:inherit}
+  .fldbtn{justify-content:flex-end}
+  .err{color:#ff8f8f;font-size:13.5px;margin-top:10px}
+  .ghostbtn{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit;margin-left:8px}
+  button.go{border:0;cursor:pointer;font-family:inherit}
+  .subh{font-size:16px;margin:22px 0 4px;color:var(--ink)}
+  .chk{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:14px;margin-top:12px}
+  .mrow{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:#0a1022}
+  .mrow img{width:84px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:#0a1022}
+  .mrow .mi{flex:1;min-width:0}
+  .mrow h4{font-size:14.5px}
+  .mrow p{font-size:12.5px;margin:0}
+  .switch{position:relative;width:48px;height:26px;flex:none;display:inline-block}
+  .switch input{opacity:0;width:0;height:0}
+  .switch .tr{position:absolute;inset:0;background:#2a3358;border-radius:999px;transition:.2s;cursor:pointer}
+  .switch .tr:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#a7b0d0;top:3px;left:3px;transition:.2s}
+  .switch input:checked + .tr{background:rgba(55,224,200,.35)}
+  .switch input:checked + .tr:before{transform:translateX(22px);background:var(--teal)}
+  .availtxt{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+  .delbtn{background:transparent;border:1px solid var(--line);color:#ff8f8f;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .req{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#0a1022}
+  .req h4{font-size:14.5px}
+  .req p{font-size:13px;margin-top:2px}
+  .notice24{border:1px solid rgba(245,196,81,.5);background:rgba(245,196,81,.08);border-radius:14px;padding:14px 16px;margin-top:16px;color:var(--ink);font-size:14.5px}
+  .catsec{scroll-margin-top:80px}
+  .adprev{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:10px;display:block;background:#0a1022}
+.fld{min-width:0}.fld input,.fld select,.fld textarea{max-width:100%}</style>
+</head>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="Omni Rides navigation"><a class="om-brand" href="index.html">Omni Rides</a><div class="om-links"><a href="omni-rides-rider/index.html">Rider app</a><a href="omni-rides-driver/index.html">Driver app</a><a href="rentals.html">Rentals</a><a href="group-bookings.html">Group Bookings</a><a href="jets.html">Private Jets</a><a href="yachts.html" aria-current="page">Yachts</a><a href="flights.html">Flights</a><a href="rental-cars.html">Rental Cars</a><a href="airport-transfers.html">Airport Transfers</a><a href="tartarian.html">Tartarian Trade Show</a></div><a class="om-back" href="index.html">← Back to Omni Rides</a></nav>
+<div class="wrap">
+  <header>
+    <div class="mark">OR</div>
+    <div><b>Omni Rides</b><span>Omni-Present Solutions, Inc.</span></div>
+  </header>
+
+  <div class="kicker">Group Bookings · Group Travel</div>
+
+  <div class="notice24"><strong>24-hour rule:</strong> everything on this page must be booked at least <strong>24 hours in advance</strong>. There is no book-it-and-it-shows-up-right-then here — pick a time at least 24 hours from now.</div>
+
+  <div class="panel catsec" id="yachts">
+    <div class="cathead"><img data-head="yachts" alt="Luxury yacht"><div><h2>Yachts</h2><p>Yacht rentals and charters, listed by their owners at their own rates. Book at least 24 hours ahead.</p></div></div>
+    <div data-empty="yachts"></div>
+    <div class="lgrid" data-list="yachts"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Yacht Charter Partners</h2>
+    <p>Prefer to charter through a partner? Omni Rides works with these yacht charter partners:</p>
+    <p style="margin-top:12px"><strong>YATR</strong> — yacht charters through our partner.</p>
+    <p style="margin-top:8px"><a class="go" href="https://yatr.co?ref=OMNI-PRESENT-SOLUTIONS-INC" style="text-decoration:none">Book with YATR →</a></p>
+    <p style="margin-top:16px"><strong>SkipperCity</strong> — yacht charters through our partner.</p>
+    <p style="margin-top:8px"><a class="go" href="https://skippercity.com/?ref=omni-rides" style="text-decoration:none">Book with SkipperCity →</a></p>
+    <p style="margin-top:16px"><strong>The Moorings</strong> and <strong>Sunsail</strong> — yacht charter travel partners of Omni Rides. Their charters are quoted by request — quotes are handled by email through their teams.</p>
+  </div>
+
+  <div class="panel" id="bookPanel" hidden>
+    <h2>Book <span id="bkTitle"></span></h2>
+    <p id="bkMeta"></p>
+    <form id="bookForm">
+      <input type="hidden" id="bkListing">
+      <div class="frow">
+        <div class="fld"><label for="bkWhen">Date &amp; time (24+ hours from now)</label><input type="datetime-local" id="bkWhen" required></div>
+        <div class="fld"><label for="bkName">Your name</label><input type="text" id="bkName" required autocomplete="name"></div>
+      </div>
+      <div class="frow">
+        <div class="fld"><label for="bkPhone">Phone</label><input type="tel" id="bkPhone" required autocomplete="tel"></div>
+        <div class="fld"><label for="bkPickup">Pickup location</label><input type="text" id="bkPickup" required></div>
+      </div>
+      <div class="fld"><label for="bkNotes">Notes for the owner</label><textarea id="bkNotes" rows="2"></textarea></div>
+      <p class="err" id="bkError" hidden></p>
+      <div style="margin-top:14px"><button class="go" type="submit">Send booking request</button><button class="ghostbtn" type="button" id="bkCancel">Cancel</button></div>
+    </form>
+  </div>
+  <div class="panel" id="bkDone" hidden>
+    <h2>Booking request sent ✓</h2>
+    <p id="bkDoneText"></p>
+    <p>Your request is now in the owner's back office. The owner confirms the booking with you directly.</p>
+  </div>
+
+  <p class="note">Owners: list your yacht, limo, bus, or jet and control its availability from the <a href="rentals.html#owner" style="color:var(--gold)">owner back office</a> on the Omni Rides Rentals page — the same listings show here the moment you mark them available.</p>
+
+  <footer>
+    <div>© 2026 Omni-Present Solutions, Inc. — All rights reserved · <a href="privacy.html">Privacy Policy</a> · <a href="rentals.html">Rentals</a> · <a href="group-bookings.html">Group Bookings</a> · <a href="tartarian.html">Tartarian Trade Show</a> · <a href="https://energysc.org/apps.html">Connections</a></div>
+    <div style="margin-top:6px">© 2026 Honorable Jay Ladon Dickey Senior. All Rights Reserved. No part of this app — its name, design, text, graphics, logos, or content — may be reproduced, distributed, or claimed by any other party without prior written permission. Unauthorized use may result in legal action.</div>
+    <div style="margin-top:6px">Created by OPS’ Broker</div>
+  </footer>
+</div>
+
+<script src="photos-group.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CATS = {
+    cars:   {name:"Luxury Cars", group:false, photos:["car1","car2"], tile:"Book right away, the moment an owner marks one available."},
+    yachts: {name:"Yachts", group:true, photos:["yacht1","yacht2"], tile:"Charters and day rentals, by the owners."},
+    limos:  {name:"Limos", group:true, photos:["limo1"], tile:"Stretch limos for weddings, proms, and nights out."},
+    buses:  {name:"Charter Buses & Party Buses", group:true, photos:["bus1","bus2"], tile:"Coaches for group travel, party buses for the celebration."},
+    jets:   {name:"Private Jets", group:true, photos:["jet1","jet2"], tile:"Private charters, listed by their owners."}
+  };
+  var ORDER = ["cars","yachts","limos","buses","jets"];
+  var LKEY="omni_rentals_listings", BKEY="omni_rentals_bookings", OKEY="omni_rentals_owner";
+  function dbGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function dbSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function listings(){ return dbGet(LKEY, []); }
+  function bookings(){ return dbGet(BKEY, []); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function isoLocal(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function fmtWhen(v){ var d=new Date(v); if(isNaN(d.getTime())) return esc(v); return d.toLocaleString([], {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); }
+  function earliest24(){ return Date.now() + 24*3600*1000; }
+  function scrollTo(el){ if(!el) return; try{ el.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} } }
+
+  function renderHeads(){
+    var heads=document.querySelectorAll("[data-head]");
+    for(var i=0;i<heads.length;i++){
+      var cat=CATS[heads[i].getAttribute("data-head")];
+      if(cat && PHOTOS[cat.photos[0]]) heads[i].src=PHOTOS[cat.photos[0]];
+    }
+  }
+  function renderTiles(){
+    var box=$("catTiles"); if(!box) return;
+    var html="";
+    ORDER.forEach(function(k){
+      var c=CATS[k];
+      var href = c.group ? ({yachts:"yachts.html",limos:"limos.html",buses:"buses.html",jets:"jets.html"})[k] : "#luxury-cars";
+      var tag = c.group ? '<span class="tag h24">24-hour group</span>' : '<span class="tag now">Book right away</span>';
+      html += '<a class="tile" href="'+href+'"><img src="'+PHOTOS[c.photos[0]]+'" alt="'+esc(c.name)+'"><div class="tt"><h3>'+esc(c.name)+'</h3><p>'+esc(c.tile)+'</p>'+tag+'</div></a>';
+    });
+    box.innerHTML=html;
+  }
+  function renderListings(){
+    var all=listings();
+    var containers=document.querySelectorAll("[data-list]");
+    for(var i=0;i<containers.length;i++){
+      var key=containers[i].getAttribute("data-list"), cat=CATS[key];
+      var items=all.filter(function(l){ return l.cat===key; });
+      var avail=items.filter(function(l){ return l.available; });
+      var emptyEl=document.querySelector('[data-empty="'+key+'"]');
+      if(emptyEl){
+        emptyEl.innerHTML = avail.length===0
+          ? '<div class="empty"><strong>Nothing available right now</strong> in '+esc(cat.name)+'. Owners list here at their own rates — the moment an owner marks one available, it shows <strong>Book Now</strong>.</div>'
+          : "";
+      }
+      containers[i].innerHTML = items.map(function(l){
+        var btn = l.available
+          ? '<button class="bookbtn" type="button" data-book="'+l.id+'">Book Now</button>'
+          : '<span class="badge">Not available right now</span>';
+        return '<div class="lcard"><img src="'+PHOTOS[l.photo]+'" alt="'+esc(l.title)+'"><div class="lb"><h4>'+esc(l.title)+'</h4><div class="own">by '+esc(l.owner)+'</div><div class="rate">'+esc(l.rate)+'</div>'+(l.loc?'<div class="loc">'+esc(l.loc)+'</div>':'')+'<div>'+btn+'</div></div></div>';
+      }).join("");
+    }
+  }
+
+  var currentGroup=false;
+  function openBooking(id){
+    var l=null; listings().forEach(function(x){ if(x.id===id) l=x; });
+    if(!l || !l.available) return;
+    var cat=CATS[l.cat]; currentGroup=!!cat.group;
+    $("bkListing").value=l.id;
+    $("bkTitle").textContent=l.title;
+    $("bkMeta").textContent=cat.name+" · "+l.owner+" · "+l.rate+(currentGroup?" · Group booking — at least 24 hours in advance.":" · Book right away.");
+    var when=$("bkWhen");
+    if(currentGroup){
+      when.min=isoLocal(new Date(earliest24()));
+      if(!when.value || new Date(when.value).getTime()<earliest24()) when.value=isoLocal(new Date(earliest24()));
+    } else {
+      when.removeAttribute("min");
+    }
+    $("bkError").hidden=true;
+    $("bkDone").hidden=true;
+    $("bookPanel").hidden=false;
+    scrollTo($("bookPanel"));
+  }
+  function checkWhen(){
+    var err=$("bkError"); if(!currentGroup) return true;
+    var v=$("bkWhen").value;
+    if(v && new Date(v).getTime()<earliest24()){
+      err.textContent="Group bookings need at least 24 hours' notice. The earliest you can book is "+fmtWhen(isoLocal(new Date(earliest24())))+".";
+      err.hidden=false; return false;
+    }
+    err.hidden=true; return true;
+  }
+  function submitBooking(e){
+    e.preventDefault();
+    var id=$("bkListing").value;
+    var l=null; listings().forEach(function(x){ if(x.id===id) l=x; });
+    if(!l) return;
+    if(!checkWhen()){ $("bkWhen").focus(); return; }
+    var b={
+      id:"RB-"+Date.now().toString(36).toUpperCase(),
+      listingId:l.id, cat:l.cat, title:l.title, owner:l.owner, rate:l.rate,
+      when:$("bkWhen").value, name:$("bkName").value.trim(), phone:$("bkPhone").value.trim(),
+      pickup:$("bkPickup").value.trim(), notes:$("bkNotes").value.trim(),
+      placed:Date.now(), status:"Requested"
+    };
+    if(!b.when || !b.name || !b.phone || !b.pickup){ var err=$("bkError"); err.textContent="Fill in the date & time, your name, phone, and pickup location."; err.hidden=false; return; }
+    var all=bookings(); all.push(b); dbSet(BKEY, all);
+    $("bookPanel").hidden=true;
+    var done=$("bkDone");
+    $("bkDoneText").textContent="Reference "+b.id+" — "+l.title+" ("+CATS[l.cat].name+") with "+l.owner+", "+l.rate+", for "+fmtWhen(b.when)+", pickup: "+b.pickup+".";
+    done.hidden=false;
+    scrollTo(done);
+    renderOwner();
+  }
+
+  function myName(){ return dbGet(OKEY, ""); }
+  function renderOwner(){
+    var nameEl=$("ownName"); if(!nameEl) return;
+    var me=myName();
+    if(document.activeElement!==nameEl) nameEl.value=me;
+    var mine=listings().filter(function(l){ return me && l.owner.toLowerCase()===me.toLowerCase(); });
+    var ml=$("myListings");
+    if(!me){ ml.innerHTML='<div class="empty">Save your owner / business name above — listings you add under that name show here with their availability switches.</div>'; }
+    else if(mine.length===0){ ml.innerHTML='<div class="empty">No listings under "'+esc(me)+'" yet. Add your first one above.</div>'; }
+    else{
+      ml.innerHTML=mine.map(function(l){
+        return '<div class="mrow"><img src="'+PHOTOS[l.photo]+'" alt=""><div class="mi"><h4>'+esc(l.title)+'</h4><p>'+esc(CATS[l.cat].name)+' · '+esc(l.rate)+(l.loc?' · '+esc(l.loc):'')+'</p></div><span class="availtxt">'+(l.available?"Available":"Not available")+'</span><label class="switch"><input type="checkbox" data-avail="'+l.id+'"'+(l.available?" checked":"")+'><span class="tr"></span></label><button class="delbtn" type="button" data-del="'+l.id+'">Remove</button></div>';
+      }).join("");
+    }
+    var reqs=bookings().filter(function(b){ return me && b.owner.toLowerCase()===me.toLowerCase(); });
+    var rq=$("myRequests");
+    if(!me){ rq.innerHTML='<div class="empty">Save your owner / business name above to see booking requests for your listings.</div>'; }
+    else if(reqs.length===0){ rq.innerHTML='<div class="empty">No booking requests yet. When a customer books one of your available listings, the request lands here.</div>'; }
+    else{
+      rq.innerHTML=reqs.slice().reverse().map(function(b){
+        return '<div class="req"><h4>'+esc(b.title)+' — '+esc(b.status)+'</h4><p><strong>When:</strong> '+fmtWhen(b.when)+' · <strong>Rate:</strong> '+esc(b.rate)+'</p><p><strong>Customer:</strong> '+esc(b.name)+' · '+esc(b.phone)+'</p><p><strong>Pickup:</strong> '+esc(b.pickup)+(b.notes?' · <strong>Notes:</strong> '+esc(b.notes):'')+'</p><p>Reference '+esc(b.id)+'</p></div>';
+      }).join("");
+    }
+  }
+  function fillPhotoOptions(){
+    var catSel=$("adCat"), phSel=$("adPhoto"); if(!catSel||!phSel) return;
+    var cat=CATS[catSel.value];
+    phSel.innerHTML=cat.photos.map(function(p,i){ return '<option value="'+p+'">Photo '+(i+1)+'</option>'; }).join("");
+    $("adPreview").src=PHOTOS[cat.photos[0]];
+  }
+  function submitListing(e){
+    e.preventDefault();
+    var me=myName(), err=$("adError");
+    var title=$("adTitle").value.trim(), rate=$("adRate").value.trim();
+    if(!me){ err.textContent="Save your owner / business name first — your listings are listed under that name."; err.hidden=false; return; }
+    if(!title || !rate){ err.textContent="Give your listing a title and your rate."; err.hidden=false; return; }
+    err.hidden=true;
+    var all=listings();
+    all.push({ id:"L-"+Date.now().toString(36).toUpperCase(), cat:$("adCat").value, title:title, rate:rate,
+      loc:$("adLoc").value.trim(), photo:$("adPhoto").value, owner:me, available:$("adAvail").checked, created:Date.now() });
+    dbSet(LKEY, all);
+    e.target.reset(); $("adAvail").checked=true; fillPhotoOptions();
+    renderListings(); renderOwner();
+  }
+
+  document.addEventListener("click", function(e){
+    var b=e.target.closest ? e.target.closest("[data-book]") : null;
+    if(b){ openBooking(b.getAttribute("data-book")); return; }
+    var d=e.target.closest ? e.target.closest("[data-del]") : null;
+    if(d){
+      var id=d.getAttribute("data-del");
+      dbSet(LKEY, listings().filter(function(l){ return l.id!==id; }));
+      renderListings(); renderOwner();
+    }
+  });
+  document.addEventListener("change", function(e){
+    var t=e.target;
+    if(t.hasAttribute && t.hasAttribute("data-avail")){
+      var id=t.getAttribute("data-avail");
+      var all=listings();
+      all.forEach(function(l){ if(l.id===id) l.available=t.checked; });
+      dbSet(LKEY, all);
+      renderListings(); renderOwner();
+    }
+  });
+
+  var bf=$("bookForm");
+  if(bf){
+    bf.addEventListener("submit", submitBooking);
+    $("bkCancel").addEventListener("click", function(){ $("bookPanel").hidden=true; });
+    $("bkWhen").addEventListener("change", checkWhen);
+  }
+  var af=$("addForm");
+  if(af){
+    var catSel=$("adCat");
+    catSel.innerHTML=ORDER.map(function(k){ return '<option value="'+k+'">'+esc(CATS[k].name)+(CATS[k].group?" (24-hour group)":"")+'</option>'; }).join("");
+    catSel.addEventListener("change", fillPhotoOptions);
+    $("adPhoto").addEventListener("change", function(){ $("adPreview").src=PHOTOS[this.value]; });
+    $("ownSave").addEventListener("click", function(){ dbSet(OKEY, $("ownName").value.trim()); renderOwner(); });
+    af.addEventListener("submit", submitListing);
+    fillPhotoOptions();
+  }
+  renderHeads(); renderTiles(); renderListings(); renderOwner();
+})();
+
+</script>
+<script src="auth.js"></script>
+</body>
+</html>
