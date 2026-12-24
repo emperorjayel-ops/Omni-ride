@@ -25,3 +25,7 @@ input[type="checkbox"],input[type="radio"]{min-width:24px;min-height:24px}
   .om-topbar a{min-height:44px;display:inline-flex;align-items:center}
   .om-topbar .om-back{justify-content:center}
 }
+
+/* Pass 1: ad form fields could not shrink below their longest option, so a phone row ran 44px past the edge. */
+.fld{min-width:0;max-width:100%}
+.fld select,.fld input,.fld textarea{width:100%;max-width:100%;min-width:0}
