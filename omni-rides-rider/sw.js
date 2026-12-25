@@ -1,7 +1,12 @@
 /* Omni Rides service worker — app-shell cache so Omni Rides installs and opens fast.
    Created by OPS' Broker */
-var CACHE = 'omni-rides-v2';
-var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+var CACHE = 'omni-rides-v3';
+var SHELL = ['./', './index.html', './rider.html', './options.html', './trip.html',
+             './activity.html', './payment.html', './members.html', './messages.html',
+             './assistant.html', './savings.html', './driveaway.html', './luxury.html',
+             './install.html', './connections.html', './tartarian.html',
+             './rider-agreement.html', './404.html', './auth.js',
+             './manifest.webmanifest', './icon-192.png', './icon-512.png',
              './vendor/qrcode.js', './vendor/gsap.min.js',
              './vendor/maplibre-gl.js', './vendor/maplibre-gl.css'];
 self.addEventListener('install', function(e){
