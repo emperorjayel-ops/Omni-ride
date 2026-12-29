@@ -100,7 +100,7 @@ main{max-width:1240px;margin:0 auto;padding:20px 18px 30px}
 .hero>*:nth-child(2){animation-delay:.07s}.hero>*:nth-child(3){animation-delay:.14s}.hero>*:nth-child(4){animation-delay:.21s}.hero>*:nth-child(5){animation-delay:.28s}
 .hero h2{font-size:clamp(24px,4.6vw,38px);line-height:1.12;letter-spacing:0;text-transform:none;color:var(--txt);margin:0 0 10px}
 .hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),var(--gold) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);max-width:760px;font-size:15.5px}
+.hero p{color:var(--mut);max-width:760px;font-size:14.5px}
 .herocta{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .herofeats{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .herofeats .chip{background:rgba(7,10,20,.55)}
@@ -227,16 +227,16 @@ footer{max-width:1240px;margin:0 auto;padding:6px 18px 34px;color:var(--mut)}
 #qrCode{background:#fff;border-radius:12px;padding:10px;display:inline-block;line-height:0}
 #qrCode svg{width:148px;height:148px}
 @media (max-width:430px){
-  #livemap{height:330px}
+  #livemap{height:240px}
   .maplegend .chip,.maphud .chip{padding:4px 8px;font-size:11px}
   .classes{grid-template-columns:1fr}
   .fare .big{font-size:23px}
-  main{padding:14px 12px 24px}
-  .card{padding:14px}
+  main{padding:10px 12px 16px}
+  .card{padding:10px}
 }
 
 /* ---------- benchmark rebuild 2026-12-09: page-per-view + bottom nav ---------- */
-body{padding-bottom:92px}
+body{padding-bottom:78px}
 .grid{display:block}
 main{max-width:760px}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;background:rgba(7,10,20,.96);border-top:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -404,8 +404,8 @@ main{max-width:760px}
     <div>
 <section class="card" id="view-driver" aria-label="Driver">
         <h2>Drive with Omni Rides</h2>
-        <div class="notice" style="margin-bottom:14px"><b>Preview.</b> Requests on this device are a demonstration of how driving works — including a preview payment step standing in for the rider app. When the Omni Rides service launches in 2027, this driver app connects to the same live service as the rider app, and the requests you see are real riders near you.</div>
-        <div class="notice" style="margin-bottom:14px"><b>Drivers can make more money on Omni Rides.</b> Every fare is paid straight to your own Bitcoin wallet the moment your rider pays — no payout cycle, no waiting on a weekly deposit, no one holding your money. Your car, your hours, your wallet. <b>Omni Rides is nationwide — coast to coast</b> — drive where you live, in any state. The exact rate you drive under is stated in the Driver Agreement you accept when you join, and your own earnings live right here in your Driver view. <b>Driving is for businesses:</b> bring your company's EIN and a business account — we don't want your Social. <b>Perks and incentives are part of driving here</b> — a slice of every fare funds awards you can spend across the family, and drivers keep more of every fare here than on the big apps. <b>No car of your own?</b> You can still drive — independent fleets rent rideshare-ready cars by the week, insurance and maintenance typically included. <a class="footlink" href="need-car.html">See how drivers get a car</a></div>
+        <details class="notice" style="margin-bottom:14px"><summary><b>Preview.</b> Tap to read the demonstration note</summary> Requests on this device are a demonstration of how driving works — including a preview payment step standing in for the rider app. When the Omni Rides service launches in 2027, this driver app connects to the same live service as the rider app, and the requests you see are real riders near you.</details>
+        <details class="notice" style="margin-bottom:14px"><summary><b>Drivers can make more money on Omni Rides.</b> Tap to read how fares are paid</summary> Every fare is paid straight to your own Bitcoin wallet the moment your rider pays — no payout cycle, no waiting on a weekly deposit, no one holding your money. Your car, your hours, your wallet. <b>Omni Rides is nationwide — coast to coast</b> — drive where you live, in any state. The exact rate you drive under is stated in the Driver Agreement you accept when you join, and your own earnings live right here in your Driver view. <b>Driving is for businesses:</b> bring your company's EIN and a business account — we don't want your Social. <b>Perks and incentives are part of driving here</b> — a slice of every fare funds awards you can spend across the family, and drivers keep more of every fare here than on the big apps. <b>No car of your own?</b> You can still drive — independent fleets rent rideshare-ready cars by the week, insurance and maintenance typically included. <a class="footlink" href="need-car.html">See how drivers get a car</a></details>
         <div class="drvcard">
           <div class="avatar">YO</div>
           <div style="flex:1;min-width:0">
