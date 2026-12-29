@@ -10,8 +10,8 @@
   :root{--bg:#070a14;--panel:#0e1530;--ink:#eef1ff;--mut:#a7b0d0;--gold:#f5c451;--teal:#37e0c8;--line:rgba(167,176,208,.22)}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:radial-gradient(1200px 600px at 80% -10%,rgba(245,196,81,.14),transparent 60%),radial-gradient(900px 500px at -10% 0%,rgba(55,224,200,.10),transparent 55%),var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1020px;margin:0 auto;padding:28px 20px 40px}
-  header{display:flex;align-items:center;gap:12px;padding:6px 0 26px}
+  .wrap{max-width:1020px;margin:0 auto;padding:16px 16px 24px}
+  header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
   .mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#a8743f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#17100d;font-size:19px}
   header b{font-size:19px;letter-spacing:.2px}
   header span{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
@@ -27,17 +27,17 @@
   .card p{color:var(--mut);font-size:14.5px}
   .go{display:inline-block;margin-top:16px;background:var(--gold);color:#17100d;font-weight:700;border-radius:999px;padding:10px 20px;font-size:14.5px}
   .card.driver .go{background:var(--teal)}
-  .note{margin-top:22px;color:var(--mut);font-size:13.5px}
-  footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px}
+  .note{margin-top:12px;color:var(--mut);font-size:13.5px}
+  footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px}
   footer a{color:var(--mut)}
   /* Rentals marketplace */
   #rentals,#luxury-cars{scroll-margin-top:70px}
-  .rtitle{font-size:30px;line-height:1.15;margin:8px 0 10px}
+  .rtitle{font-size:26px;line-height:1.15;margin:6px 0 8px}
   .rtitle em{color:var(--gold);font-style:normal}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:18px}
   .panel h2{font-size:23px;margin-bottom:8px}
   .panel p{color:var(--mut);font-size:14.5px}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:22px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}
   .tile{display:block;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
   .tile:hover{border-color:var(--gold)}
   .tile img{width:100%;height:130px;object-fit:cover;display:block;background:#0a1022}
@@ -50,7 +50,7 @@
   .cathead{display:flex;gap:16px;align-items:center;margin-bottom:14px}
   .cathead img{width:150px;height:100px;object-fit:cover;border-radius:12px;flex:none;background:#0a1022}
   .cathead p{margin-top:2px}
-  @media(max-width:640px){.cathead{flex-direction:column;align-items:flex-start}.cathead img{width:100%;height:150px}}
+  @media(max-width:640px){.cathead{flex-direction:column;align-items:flex-start}.cathead img{width:100%;height:110px}.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile img{height:96px}.lgrid{grid-template-columns:repeat(2,1fr);gap:10px}.lcard img{height:100px}.groupbanner img{height:110px}}
   .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:6px}
   .lcard{background:#0a1022;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .lcard img{width:100%;height:140px;object-fit:cover;display:block;background:#0a1022}
@@ -98,7 +98,7 @@
   .adprev{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:10px;display:block;background:#0a1022}
 .fld{min-width:0}.fld input,.fld select,.fld textarea{max-width:100%}</style>
 </head>
-<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="Omni Rides navigation"><a class="om-brand" href="index.html">Omni Rides</a><div class="om-links"><a href="omni-rides-rider/index.html">Rider app</a><a href="omni-rides-driver/index.html">Driver app</a><a href="rentals.html" aria-current="page">Rentals</a><a href="group-bookings.html">Group Bookings</a><a href="jets.html">Private Jets</a><a href="yachts.html">Yachts</a><a href="flights.html">Flights</a><a href="rental-cars.html">Rental Cars</a><a href="airport-transfers.html">Airport Transfers</a><a href="tartarian.html">Tartarian Trade Show</a></div><a class="om-back" href="index.html">← Back to Omni Rides</a></nav>
+<body><style id="om-nav-css">.om-topbar{position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:#0f1424;color:#fff;font:600 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}.om-topbar a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}.om-topbar a.om-brand{border:0;font-weight:800;letter-spacing:.3px;padding-left:0}.om-topbar a[aria-current]{background:#f5c451;color:#111;border-color:#f5c451}.om-topbar .om-links{display:flex;gap:8px;flex-wrap:wrap}.om-topbar .om-back{margin-left:auto;background:rgba(255,255,255,.08)}@media (max-width:520px){.om-topbar{padding:8px 10px;gap:8px}.om-topbar .om-back{margin-left:0;width:100%;text-align:center}}</style><nav class="om-topbar" aria-label="Omni Rides navigation"><a class="om-brand" href="index.html">Omni Rides</a><div class="om-links"><a href="omni-rides-rider/index.html">Rider app</a><a href="omni-rides-driver/index.html">Driver app</a><a href="rentals.html" aria-current="page">Rentals</a><a href="#owner">Owner</a><a href="group-bookings.html">Group Bookings</a><a href="jets.html">Private Jets</a><a href="yachts.html">Yachts</a><a href="flights.html">Flights</a><a href="rental-cars.html">Rental Cars</a><a href="airport-transfers.html">Airport Transfers</a><a href="tartarian.html">Tartarian Trade Show</a></div><a class="om-back" href="index.html">← Back to Omni Rides</a></nav>
 <div class="wrap">
   <header>
     <div class="mark">OR</div>
@@ -147,7 +147,7 @@
       <p>Your request is now in the owner's back office. The owner confirms the booking with you directly.</p>
     </div>
 
-    <div class="panel" id="owner">
+    <details class="panel" id="owner" style="padding:14px 16px"><summary style="cursor:pointer;font-weight:700;font-size:17px">Owner back office — add a listing, view your listings and booking requests</summary>
       <h2>Owner back office</h2>
       <p>Own a yacht, a limo, a party bus, a jet, or a luxury car? List it here at <strong>your own rate</strong>, and switch it available when you are ready to take bookings. Nothing shows as available until you mark it available.</p>
       <div class="frow">
@@ -173,9 +173,7 @@
       <h3 class="subh">My listings</h3>
       <div id="myListings"></div>
       <h3 class="subh">Booking requests</h3>
-      <div id="myRequests"></div>
-    </div>
-  </section>
+      <div id="myRequests"></div></details></section>
 
   <p class="note">Payments on Omni Rides match FinSwap: Bitcoin, Bitcoin credits, and Alpine Gold gold-backs. Launch: 2027, fully active, nationwide — open to sign-ups worldwide with each country’s own ID and business identifiers.</p>
 
